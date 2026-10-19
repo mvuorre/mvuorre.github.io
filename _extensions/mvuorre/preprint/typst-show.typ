@@ -106,6 +106,9 @@ $endif$
   linenumbering: $if(line-number)$"1"$else$none$endif$,
 $if(linkcolor)$
   linkcolor: $linkcolor$,
+$else$
+  // brand-color is always defined by Quarto >=1.9.36 (empty dict without brand)
+  linkcolor: brand-color.at("primary", default: blue),
 $endif$
 $if(citecolor)$
   citecolor: $citecolor$,
@@ -134,21 +137,6 @@ $if(first-line-indent)$
 $endif$
 $if(all)$
   all: $all$,
-$endif$
-$if(fontcolor)$
-  fontcolor: $fontcolor$,
-$endif$
-$if(backgroundcolor)$
-  backgroundcolor: $backgroundcolor$,
-$endif$
-$if(monobackgroundcolor)$
-  monobackgroundcolor: $monobackgroundcolor$,
-$endif$
-$if(headingcolor)$
-  headingcolor: $headingcolor$,
-$endif$
-$if(strongcolor)$
-  strongcolor: $strongcolor$,
 $endif$
 $if(citation)$
   citation: (

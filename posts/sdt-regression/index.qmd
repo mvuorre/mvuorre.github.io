@@ -42,6 +42,16 @@ citation:
 google-scholar: true
 ---
 
+::: {.callout-caution}
+### Content moved
+
+This content has moved, please see
+
+- <https://vuorre.com/sdt-brms/>
+- <https://doi.org/10.5281/zenodo.23366517>
+
+:::
+
 ```{r}
 #| label: setup
 #| include: false
@@ -2192,19 +2202,19 @@ With these settings, every call to `brm()` uses the variables I have specified i
 #| include: false
 
 d <- tribble(
-  ~x, ~y, ~n,
-  0, 1, 174,
-  0, 2, 172,
-  0, 3, 104,
-  0, 4, 92,
-  0, 5, 41,
-  0, 6, 8,
-  1, 1, 46,
-  1, 2, 57,
-  1, 3, 66,
-  1, 4, 101,
-  1, 5, 154,
-  1, 6, 173
+  ~x , ~y , ~n  ,
+   0 ,  1 , 174 ,
+   0 ,  2 , 172 ,
+   0 ,  3 , 104 ,
+   0 ,  4 ,  92 ,
+   0 ,  5 ,  41 ,
+   0 ,  6 ,   8 ,
+   1 ,  1 ,  46 ,
+   1 ,  2 ,  57 ,
+   1 ,  3 ,  66 ,
+   1 ,  4 , 101 ,
+   1 ,  5 , 154 ,
+   1 ,  6 , 173
 ) |>
   mutate(x = factor(x))
 f <- brm(

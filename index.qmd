@@ -1,20 +1,43 @@
 ---
-title: Matti Vuorre
-title-block-banner: false
-comments: false
+listing:
+  - id: recent-works
+    template: styles/items.ejs
+    contents: bibliography/works.yml
+    include:
+      type: "{journalArticle,book,preprint}"
+    exclude:
+      publication: "**"
+    sort: "date desc"
+    max-items: 3
+    date-format: "YYYY"
+  - id: blog
+    contents: posts
+    template: styles/items.ejs
+    sort: "date desc"
+    categories: false
+    max-items: 3
+  - id: recent-reading
+    template: styles/items.ejs
+    contents: bibliography/reading.yml
+    sort: "date desc"
+    max-items: 3
 ---
 
-I am a research psychologist interested in psychological functioning especially in the context of digital technologies. In my work, I apply statistical methods to large-scale datasets and conduct controlled experiments in order to understand cognition, behavior, and well-being both on- and offline. For more information, you can take a look at my [vita](https://github.com/mvuorre/CV/raw/main/vuorre-matti.pdf), check out my Tilburg profile [here](https://www.tilburguniversity.edu/staff/m-j-vuorre/), or browse this website.
+I am a research psychologist interested in various aspects of cognition and how they may be affected by digital technologies. In my work, I apply statistical methods to large-scale datasets and conduct controlled experiments in order to understand cognition, behavior, and well-being both on- and offline. For more information, you can take a look at my [vita](https://github.com/mvuorre/CV/raw/main/vuorre-matti.pdf), check out my Tilburg profile [here](https://www.tilburguniversity.edu/staff/m-j-vuorre/), or browse this website.
 
-I serve as a recommender for [PCI: Psych](https://psych.peercommunityin.org/) and [PCI: Registered Reports](https://rr.peercommunityin.org/), am a member of the [PsyArXiv](https://osf.io/preprints/psyarxiv/) steering committee, and am on the editorial board of the Center for Open Science's [Instagram Data Access Pilot for Well-being Research](https://www.cos.io/meta). My other peer evaluations are available on this [website](/reviews.html).
+I am an Associate Professor at Tilburg University's School of Social and Behavioral Sciences. I also serve as a managing board member and recommender for [PCI: Psych](https://psych.peercommunityin.org/), a recommender at [PCI: Registered Reports](https://rr.peercommunityin.org/), and am a member of the [PsyArXiv](https://osf.io/preprints/psyarxiv/) steering committee.
+
+**I'm hiring a postdoc in early 2027, apply at <https://go.uvt.nl/24788>.**
 
 ::: grid
 ::: {.g-col-6}
-## Employment
+## Academic positions
 - Tilburg University (2026 - now)\
   *Associate Professor*
 - Tilburg University (2023 - 2026)\
   *Assistant Professor*
+- University of Oxford (2022 - now)\
+  *Research associate*
 - University of Oxford (2020 - 2022)\
   *Postdoctoral researcher*
 - Columbia University (2018 - 2020)\
@@ -32,6 +55,27 @@ I serve as a recommender for [PCI: Psych](https://psych.peercommunityin.org/) an
   *Victoria University of Wellington*
 :::
 :::
+
+## Recent works
+
+::: {#recent-works}
+:::
+
+[More works →](works.qmd)
+
+## Recent blog posts
+
+::: {#blog}
+:::
+
+[More blog posts →](blog.qmd)
+
+## Recently read
+
+::: {#recent-reading}
+:::
+
+[More readings →](reading.qmd)
 
 ## My links
 

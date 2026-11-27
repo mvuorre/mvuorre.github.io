@@ -1,0 +1,12 @@
+---
+title: Reading
+description: Papers, books and posts I think are worth passing on, newest first.
+listing:
+  contents: bibliography/reading.yml
+  template: styles/items.ejs
+  sort: "date desc"
+---
+
+## About this list {.appendix}
+
+I add whatever I find interesting (and possibly worth a re-read at some point), I add stuff to my Zotero. This page pulls such items directly from my Zotero collection.

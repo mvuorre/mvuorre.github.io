@@ -20,8 +20,8 @@ _freeze/
 /posts/**/*.rds
 /docs/
 
-# Publication PDFs in source (become available in docs/ when rendered)
-bibliography/files/
+# Works, reviews and reading data, and PDFs, written by zotero.R (`make data`)
+bibliography/
 
 # Environment files
 .env

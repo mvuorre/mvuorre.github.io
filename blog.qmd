@@ -1,12 +1,11 @@
 ---
-title: Notes on psychology, statistics, and R, sometimes
+pagetitle: Blog
+description: >-
+  Notes on psychology, statistics, and R, sometimes.
 listing:
   contents: posts
-  template: styles/blog.ejs
+  template: styles/items.ejs
   sort: "date desc"
-  fields: [date, title, description, word-count, categories]
   categories: true
   feed: true
-  max-description-length: 280
-comments: false
 ---

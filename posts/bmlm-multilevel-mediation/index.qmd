@@ -8,13 +8,11 @@ categories:
   - statistics
 bibliography: [bibliography.bib, grateful-refs.bib]
 # image: "index_files/figure-html/fig-sdt-example-1.png"
-format:
-  html:
-    toc-depth: 3
-    toc-expand: 1
-    code-fold: show
-    code-tools:
-      source: repo
+toc-depth: 3
+toc-expand: 1
+code-fold: show
+code-tools:
+  source: repo
 ---
 
 ```{r}
@@ -57,7 +55,7 @@ options(
   tinytable_tt_digits = 2,
   tinytable_format_num_fmt = "decimal",
   tinytable_format_num_zero = TRUE,
-  tinytable_tt_theme = "spacing"
+  tinytable_tt_theme = "default"
 )
 theme_set(
   theme_linedraw(base_size = if_else(knitr::is_html_output(), 10, 12)) +
@@ -246,9 +244,3 @@ If you are going to fit the model described in [@vuorreWithinsubjectMediationAna
 library(grateful)
 cite_packages(output = "paragraph", pkgs = "Session", out.dir = getwd())
 ```
-
-## Feedback & comments
-
-I'd appreciate any feedback or comments you might have. Feel free to le me know what you think either using the comments field (below) or on Bluesky:
-
-{{< bluesky-comments 3lo74t2bjpk2l >}}

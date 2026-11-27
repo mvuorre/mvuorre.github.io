@@ -12,11 +12,9 @@ execute:
 from: markdown+emoji
 reference-location: margin
 execute-dir: file
-format:
-  html:
-    code-fold: show
-    code-summary: "Code"
-    df-print: kable
+code-fold: show
+code-summary: "Code"
+df-print: kable
 bibliography: references.bib
 image: "images/orben-przybylski-2019-fig3.png"
 ---

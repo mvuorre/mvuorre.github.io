@@ -11,10 +11,8 @@ execute:
   message: false
   warning: false
 from: markdown+emoji
-format:
-  html:
-    code-fold: show
-    code-summary: "Code"
+code-fold: show
+code-summary: "Code"
 bibliography: references.bib
 image: "images/undraw-lost-online.png"
 ---

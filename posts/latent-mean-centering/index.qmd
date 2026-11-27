@@ -10,12 +10,9 @@ knitr:
   opts_chunk:
     message: false
     warning: false
-format:
-  html:
-    code-fold: true
-    code-summary: "Code"
-    code-overflow: wrap
-    from: markdown+emoji
+code-fold: true
+code-summary: "Code"
+code-overflow: wrap
 image: "index_files/figure-html/fig-data-1.png"
 draft: false
 bibliography: references.bib
@@ -287,8 +284,8 @@ That is, I model `y` that is either `urge` or `dep` as indicated by `i_urge` and
 bform <- bf(
   y ~
     i_urge *
-      (alpha1 + phi * (u_lag - alpha1) + beta * (dep - alpha2)) +
-      i_dep * alpha2,
+    (alpha1 + phi * (u_lag - alpha1) + beta * (dep - alpha2)) +
+    i_dep * alpha2,
   nlf(sigma ~ i_urge * sigma1 + i_dep * sigma2),
   alpha1 + phi + beta + alpha2 ~ 1 + (1 | person),
   sigma1 + sigma2 ~ 1,

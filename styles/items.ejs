@@ -1,0 +1,34 @@
+```{=html}
+<%
+// One template for every listing: Zotero items (zotero.R) and blog posts.
+// Each item is its title, then whichever details it has, separated by " · ".
+// `template-params: {authors: false}` hides authors. The ul needs class
+// "list": Quarto's listing script finds items by it for page-size, sorting
+// and categories.
+const authors = !(templateParams && templateParams.authors === false);
+// "A, B, C & D", shortened to the first five names and "et al."
+const short = (names = "") => {
+  const list = names.split(/, | & /);
+  return list.length > 5 ? list.slice(0, 5).join(", ") + " et al." : names;
+};
+const details = (item) => [
+  authors && short(item.authors),
+  item.meeting,
+  item.source,
+  item.year || item.date,
+  ["file", "preprint", "code", "data"]
+    .filter((key) => item[key])
+    .map((key) => `<a href="${item[key]}">${key === "file" ? "pdf" : key}</a>`)
+    .join(", "),
+].filter(Boolean);
+%>
+<ul class="list items">
+  <% for (const item of items) { const href = item.url || item.path; %>
+    <li <%= metadataAttrs(item) %>>
+      <% if (href) { %><a href="<%- href %>"><%= item.title %></a><% } else { %><%= item.title %><% } %>
+      <span class="text-muted"><% for (const part of details(item)) { %> · <%= part %><% } %></span>
+      <% if (item.comment) { %><div><%= item.comment %></div><% } %>
+    </li>
+  <% } %>
+</ul>
+```

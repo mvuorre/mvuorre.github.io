@@ -9,293 +9,69 @@
 <meta name="author" content="Matti Vuorre">
 <meta name="dcterms.date" content="2025-05-02">
 
-<title>Bayesian multilevel mediation with brms – Matti’s website</title>
+<title>Bayesian multilevel mediation with brms – Matti Vuorre</title>
 <style>
-/* Default styles provided by pandoc.
-** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
-*/
-span.smallcaps{font-variant: small-caps;}
-div.columns{display: flex; gap: 1.5em;}
-div.column{flex: auto;}
-@media screen {
-div.columns{gap: min(4vw, 1.5em);}
-div.column{overflow-x: auto;}
-}
-div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
-ul.task-list{list-style: none;}
-ul.task-list li input[type="checkbox"] {
-  width: 0.8em;
-  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
-  vertical-align: middle;
-}
-/* CSS for syntax highlighting */
-html { -webkit-text-size-adjust: 100%; }
-pre > code.sourceCode { white-space: pre; position: relative; }
-pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
-pre > code.sourceCode > span:empty { height: 1.2em; }
-.sourceCode { overflow: visible; }
-code.sourceCode > span { color: inherit; text-decoration: inherit; }
-div.sourceCode { margin: 1em 0; }
-pre.sourceCode { margin: 0; }
-@media screen {
-div.sourceCode { overflow: auto; }
-}
-@media print {
-pre > code.sourceCode { white-space: pre-wrap; }
-pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
-}
-pre.numberSource code
-  { counter-reset: source-line 0; }
-pre.numberSource code > span
-  { position: relative; left: -4em; counter-increment: source-line; }
-pre.numberSource code > span > a:first-child::before
-  { content: counter(source-line);
-    position: relative; left: -1em; text-align: right; vertical-align: baseline;
-    border: none; display: inline-block;
-    -webkit-touch-callout: none; -webkit-user-select: none;
-    -khtml-user-select: none; -moz-user-select: none;
-    -ms-user-select: none; user-select: none;
-    padding: 0 4px; width: 4em;
-  }
-pre.numberSource { margin-left: 3em;  padding-left: 4px; }
-div.sourceCode
-  {   }
-@media screen {
-pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
-}
-/* CSS for citations */
-div.csl-bib-body { }
-div.csl-entry {
-  clear: both;
-}
-.hanging-indent div.csl-entry {
-  margin-left:2em;
-  text-indent:-2em;
-}
-div.csl-left-margin {
-  min-width:2em;
-  float:left;
-}
-div.csl-right-inline {
-  margin-left:2em;
-  padding-left:1em;
-}
-div.csl-indent {
-  margin-left: 2em;
-}</style>
+</style>
 
 
-<script src="../../site_libs/quarto-nav/quarto-nav.js"></script>
-<script src="../../site_libs/clipboard/clipboard.min.js"></script>
-<script src="../../site_libs/quarto-search/autocomplete.umd.js"></script>
-<script src="../../site_libs/quarto-search/fuse.min.js"></script>
-<script src="../../site_libs/quarto-search/quarto-search.js"></script>
-<meta name="quarto:offset" content="../../">
-<link href="../../images/icon/favicon-32x32.png" rel="icon" type="image/png">
-<script src="../../site_libs/quarto-html/quarto.js" type="module"></script>
-<script src="../../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
-<script src="../../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
-<script src="../../site_libs/quarto-html/popper.min.js"></script>
-<script src="../../site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="../../site_libs/quarto-html/anchor.min.js"></script>
-<link href="../../site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-7b1528b1cba7e9f63f59baa7408a6f56.css" rel="stylesheet" id="quarto-text-highlighting-styles">
-<script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
-<link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../../site_libs/bootstrap/bootstrap-4ea0d181c03e384dbb777822be9f57b4.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
-<script src="../../site_libs/quarto-contrib/bluesky-comments-1.0.0/bluesky-comments.js"></script>
-<link href="../../site_libs/quarto-contrib/bluesky-comments-1.0.0/styles.css" rel="stylesheet">
-<script id="quarto-search-options" type="application/json">{
-  "location": "navbar",
-  "copy-button": false,
-  "collapse-after": 3,
-  "panel-placement": "end",
-  "type": "overlay",
-  "limit": 50,
-  "keyboard-shortcut": [
-    "f",
-    "/",
-    "s"
-  ],
-  "language": {
-    "search-no-results-text": "No results",
-    "search-matching-documents-text": "matching documents",
-    "search-copy-link-title": "Copy link to search",
-    "search-hide-matches-text": "Hide additional matches",
-    "search-more-match-text": "more match in this document",
-    "search-more-matches-text": "more matches in this document",
-    "search-clear-button-title": "Clear",
-    "search-text-placeholder": "",
-    "search-detached-cancel-button-title": "Cancel",
-    "search-submit-button-title": "Submit",
-    "search-label": "Search"
-  }
-}</script>
-<script data-goatcounter="https://vuorre.goatcounter.com/count" async="" src="//gc.zgo.at/count.js"></script>
 
-  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
-  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
 
-<script type="text/javascript">
-const typesetMath = (el) => {
-  if (window.MathJax) {
-    // MathJax Typeset
-    window.MathJax.typeset([el]);
-  } else if (window.katex) {
-    // KaTeX Render
-    var mathElements = el.getElementsByClassName("math");
-    var macros = [];
-    for (var i = 0; i < mathElements.length; i++) {
-      var texText = mathElements[i].firstChild;
-      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
-        window.katex.render(texText.data, mathElements[i], {
-          displayMode: mathElements[i].classList.contains('display'),
-          throwOnError: false,
-          macros: macros,
-          fleqn: false
-        });
-      }
-    }
-  }
-}
-window.Quarto = {
-  typesetMath
-};
-</script>
-
-<meta property="og:title" content="Bayesian multilevel mediation with brms – Matti’s website">
+<link rel="stylesheet" href="../../site_libs/quarto-contrib/quarto-project/mvuorre/smol/smol.css">
+<meta property="og:title" content="Bayesian multilevel mediation with brms – Matti Vuorre">
 <meta property="og:description" content="This post shows how to fit a three-variable multilevel mediation model with brms.">
-<meta property="og:image" content="https://vuorre.com/posts/bmlm-multilevel-mediation/index_files/figure-html/fig-ce-1.png">
-<meta property="og:site_name" content="Matti’s website">
-<meta property="og:image:height" content="403">
-<meta property="og:image:width" content="1344">
-<meta name="twitter:title" content="Bayesian multilevel mediation with brms – Matti’s website">
+<meta property="og:image" content="https://vuorre.com/images/profile.png">
+<meta property="og:site_name" content="Matti Vuorre">
+<meta property="og:image:alt" content="Photo of Matti Vuorre">
+<meta property="og:image:height" content="480">
+<meta property="og:image:width" content="635">
+<meta name="twitter:title" content="Bayesian multilevel mediation with brms – Matti Vuorre">
 <meta name="twitter:description" content="This post shows how to fit a three-variable multilevel mediation model with brms.">
-<meta name="twitter:image" content="https://vuorre.com/posts/bmlm-multilevel-mediation/index_files/figure-html/fig-ce-1.png">
-<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://vuorre.com/images/profile.png">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:image:alt" content="Photo of Matti Vuorre">
 </head>
 
-<body class="nav-fixed quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
+<body>
 
-<div id="quarto-search-results"></div>
-  <header id="quarto-header" class="headroom fixed-top">
-    <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Site">
-      <div class="navbar-container container-fluid">
-      <div class="navbar-brand-container mx-auto">
-    <a class="navbar-brand" href="../../index.html">
-    <span class="navbar-title">Matti’s website</span>
-    </a>
-  </div>
-          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
-  <span class="navbar-toggler-icon"></span>
-</button>
-          <div class="collapse navbar-collapse" id="navbarCollapse">
-            <ul class="navbar-nav navbar-nav-scroll me-auto">
-  <li class="nav-item">
-    <a class="nav-link" href="../../publications.html"> 
-<span class="menu-text">Works</span></a>
-  </li>  
-  <li class="nav-item">
-    <a class="nav-link" href="../../blog.html"> 
-<span class="menu-text">Blog</span></a>
-  </li>  
-  <li class="nav-item">
-    <a class="nav-link" href="../../blog.xml"> 
-<span class="menu-text">RSS</span></a>
-  </li>  
-</ul>
-          </div> <!-- /navcollapse -->
-            <div class="quarto-navbar-tools">
+<a class="skip-link" href="#quarto-content">Skip to main content</a><header class="site-header"><nav class="site-nav" aria-label="Site"><a class="site-title" href="../../index.html">Matti Vuorre</a><ul class="nav-left"><li><a href="../../works.html">Works</a></li><li><a href="../../blog.html">Blog</a></li><li><a href="../../blog.xml">RSS</a></li></ul></nav></header><main class="content" id="quarto-content">
+
+<header id="title-block-header" class="quarto-title-block">
+<h1 class="title">Bayesian multilevel mediation with brms</h1>
+<p class="authors">
+<span class="author"><a href="https://vuorre.com">Matti Vuorre</a> <a class="email" href="mailto:mjvuorre@uvt.nl" aria-label="Email Matti Vuorre">✉︎</a> <a class="orcid" href="https://orcid.org/0000-0001-5052-066X" aria-label="ORCID profile for Matti Vuorre"><svg viewbox="0 0 256 256" aria-hidden="true"><path fill="#A6CE39" d="M256 128c0 70.7-57.3 128-128 128S0 198.7 0 128 57.3 0 128 0s128 57.3 128 128z"></path><path fill="#fff" d="M86.3 186.2H70.9V79.1h15.4v107.1zM108.9 79.1h41.6c39.6 0 57 28.3 57 53.6 0 27.5-21.5 53.6-56.8 53.6h-41.8V79.1zm15.4 93.3h24.5c34.9 0 42.9-26.5 42.9-39.7 0-21.5-13.7-39.7-43.7-39.7h-23.7v79.4zM88.7 56.8c0 5.5-4.5 10.1-10.1 10.1s-10.1-4.6-10.1-10.1c0-5.6 4.5-10.1 10.1-10.1s10.1 4.6 10.1 10.1z"></path></svg></a> <span class="affiliations">(Tilburg University)</span></span>
+</p>
+<p class="dates"><span class="date">2025-05-02</span> · <span class="license">CC BY 4.0</span></p>
+<p class="categories"><span class="category">r</span><span class="category">statistics</span></p>
+<div class="abstract">
+<div class="abstract-title">Abstract</div>
+<p>This post shows how to fit a three-variable multilevel mediation model with brms.</p>
 </div>
-            <div id="quarto-search" class="" title="Search"></div>
-      </div> <!-- /container-fluid -->
-    </nav>
-  <div id="quarto-announcement" data-announcement-id="6ce5d0dc0e609b3ed22e7d10ccde2074" class="alert alert-success hidden"><i class="bi bi-info-circle quarto-announcement-icon"></i><div class="quarto-announcement-content">
-<p>I’m hiring a postdoc in early 2027, apply at <a href="https://go.uvt.nl/24788" class="uri">https://go.uvt.nl/24788</a>.</p>
-</div><i class="bi bi-x-lg quarto-announcement-action"></i></div>
 </header>
-<!-- content -->
-<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
-<!-- sidebar -->
-<!-- margin-sidebar -->
-    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
-        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active" data-toc-expanded="1">
+
+
+<nav id="TOC" role="doc-toc" aria-labelledby="toc-title">
     <h2 id="toc-title">Contents</h2>
    
   <ul>
-  <li><a href="#bmlm" id="toc-bmlm" class="nav-link active" data-scroll-target="#bmlm">bmlm</a></li>
-  <li><a href="#mediationa-word-of-caution" id="toc-mediationa-word-of-caution" class="nav-link" data-scroll-target="#mediationa-word-of-caution">Mediation—a word of caution</a></li>
-  <li><a href="#analysis" id="toc-analysis" class="nav-link" data-scroll-target="#analysis">Analysis</a>
-  <ul class="collapse">
-  <li><a href="#data-preparation" id="toc-data-preparation" class="nav-link" data-scroll-target="#data-preparation">Data preparation</a></li>
-  <li><a href="#model-fitting" id="toc-model-fitting" class="nav-link" data-scroll-target="#model-fitting">Model fitting</a></li>
-  <li><a href="#model-summary" id="toc-model-summary" class="nav-link" data-scroll-target="#model-summary">Model summary</a></li>
-  <li><a href="#mediation-parameters" id="toc-mediation-parameters" class="nav-link" data-scroll-target="#mediation-parameters">Mediation parameters</a></li>
-  <li><a href="#graphics" id="toc-graphics" class="nav-link" data-scroll-target="#graphics">Graphics</a></li>
+  <li><a href="#bmlm" id="toc-bmlm">bmlm</a></li>
+  <li><a href="#mediationa-word-of-caution" id="toc-mediationa-word-of-caution">Mediation—a word of caution</a></li>
+  <li><a href="#analysis" id="toc-analysis">Analysis</a>
+  <ul>
+  <li><a href="#data-preparation" id="toc-data-preparation">Data preparation</a></li>
+  <li><a href="#model-fitting" id="toc-model-fitting">Model fitting</a></li>
+  <li><a href="#model-summary" id="toc-model-summary">Model summary</a></li>
+  <li><a href="#mediation-parameters" id="toc-mediation-parameters">Mediation parameters</a></li>
+  <li><a href="#graphics" id="toc-graphics">Graphics</a></li>
   </ul></li>
-  <li><a href="#conclusion" id="toc-conclusion" class="nav-link" data-scroll-target="#conclusion">Conclusion</a></li>
-  
-  <li><a href="#feedback-comments" id="toc-feedback-comments" class="nav-link" data-scroll-target="#feedback-comments">Feedback &amp; comments</a></li>
+  <li><a href="#conclusion" id="toc-conclusion">Conclusion</a></li>
+  <li><a href="#r-environment" id="toc-r-environment">R environment</a></li>
   </ul>
 </nav>
-    </div>
-<!-- main -->
-<main class="content" id="quarto-document-content" tabindex="-1">
-
-<header id="title-block-header" class="quarto-title-block default">
-<div class="quarto-title">
-<div class="quarto-title-block"><div><h1 class="title">Bayesian multilevel mediation with brms</h1><button type="button" class="btn code-tools-button dropdown-toggle" id="quarto-code-tools-menu" data-bs-toggle="dropdown" aria-expanded="false"><i class="bi"></i> Code</button><ul class="dropdown-menu dropdown-menu-end" aria-labelelledby="quarto-code-tools-menu"><li><a id="quarto-show-all-code" class="dropdown-item" href="javascript:void(0)" role="button">Show All Code</a></li><li><a id="quarto-hide-all-code" class="dropdown-item" href="javascript:void(0)" role="button">Hide All Code</a></li><li><hr class="dropdown-divider"></li><li><a id="quarto-view-source" class="dropdown-item" href="javascript:void(0)" role="button" data-quarto-source-url="https://github.com/mvuorre/mvuorre.github.io/blob/main/posts/bmlm-multilevel-mediation/index.qmd">View Source</a></li></ul></div></div>
-  <div class="quarto-categories">
-    <div class="quarto-category">r</div>
-    <div class="quarto-category">statistics</div>
-  </div>
-  </div>
-
-
-<div class="quarto-title-meta-author">
-  <div class="quarto-title-meta-heading">Author</div>
-  <div class="quarto-title-meta-heading">Affiliation</div>
-  
-    <div class="quarto-title-meta-contents">
-    <p class="author"><a href="https://vuorre.com">Matti Vuorre</a> <a href="mailto:mjvuorre@uvt.nl" class="quarto-title-author-email"><i class="bi bi-envelope"></i></a> <a href="https://orcid.org/0000-0001-5052-066X" class="quarto-title-author-orcid" aria-label="ORCID profile for Matti Vuorre"> <img alt="" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAGXRFWHRTb2Z0d2FyZQBBZG9iZSBJbWFnZVJlYWR5ccllPAAAA2ZpVFh0WE1MOmNvbS5hZG9iZS54bXAAAAAAADw/eHBhY2tldCBiZWdpbj0i77u/IiBpZD0iVzVNME1wQ2VoaUh6cmVTek5UY3prYzlkIj8+IDx4OnhtcG1ldGEgeG1sbnM6eD0iYWRvYmU6bnM6bWV0YS8iIHg6eG1wdGs9IkFkb2JlIFhNUCBDb3JlIDUuMC1jMDYwIDYxLjEzNDc3NywgMjAxMC8wMi8xMi0xNzozMjowMCAgICAgICAgIj4gPHJkZjpSREYgeG1sbnM6cmRmPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5LzAyLzIyLXJkZi1zeW50YXgtbnMjIj4gPHJkZjpEZXNjcmlwdGlvbiByZGY6YWJvdXQ9IiIgeG1sbnM6eG1wTU09Imh0dHA6Ly9ucy5hZG9iZS5jb20veGFwLzEuMC9tbS8iIHhtbG5zOnN0UmVmPSJodHRwOi8vbnMuYWRvYmUuY29tL3hhcC8xLjAvc1R5cGUvUmVzb3VyY2VSZWYjIiB4bWxuczp4bXA9Imh0dHA6Ly9ucy5hZG9iZS5jb20veGFwLzEuMC8iIHhtcE1NOk9yaWdpbmFsRG9jdW1lbnRJRD0ieG1wLmRpZDo1N0NEMjA4MDI1MjA2ODExOTk0QzkzNTEzRjZEQTg1NyIgeG1wTU06RG9jdW1lbnRJRD0ieG1wLmRpZDozM0NDOEJGNEZGNTcxMUUxODdBOEVCODg2RjdCQ0QwOSIgeG1wTU06SW5zdGFuY2VJRD0ieG1wLmlpZDozM0NDOEJGM0ZGNTcxMUUxODdBOEVCODg2RjdCQ0QwOSIgeG1wOkNyZWF0b3JUb29sPSJBZG9iZSBQaG90b3Nob3AgQ1M1IE1hY2ludG9zaCI+IDx4bXBNTTpEZXJpdmVkRnJvbSBzdFJlZjppbnN0YW5jZUlEPSJ4bXAuaWlkOkZDN0YxMTc0MDcyMDY4MTE5NUZFRDc5MUM2MUUwNEREIiBzdFJlZjpkb2N1bWVudElEPSJ4bXAuZGlkOjU3Q0QyMDgwMjUyMDY4MTE5OTRDOTM1MTNGNkRBODU3Ii8+IDwvcmRmOkRlc2NyaXB0aW9uPiA8L3JkZjpSREY+IDwveDp4bXBtZXRhPiA8P3hwYWNrZXQgZW5kPSJyIj8+84NovQAAAR1JREFUeNpiZEADy85ZJgCpeCB2QJM6AMQLo4yOL0AWZETSqACk1gOxAQN+cAGIA4EGPQBxmJA0nwdpjjQ8xqArmczw5tMHXAaALDgP1QMxAGqzAAPxQACqh4ER6uf5MBlkm0X4EGayMfMw/Pr7Bd2gRBZogMFBrv01hisv5jLsv9nLAPIOMnjy8RDDyYctyAbFM2EJbRQw+aAWw/LzVgx7b+cwCHKqMhjJFCBLOzAR6+lXX84xnHjYyqAo5IUizkRCwIENQQckGSDGY4TVgAPEaraQr2a4/24bSuoExcJCfAEJihXkWDj3ZAKy9EJGaEo8T0QSxkjSwORsCAuDQCD+QILmD1A9kECEZgxDaEZhICIzGcIyEyOl2RkgwAAhkmC+eAm0TAAAAABJRU5ErkJggg=="></a></p>
-  </div>
-  <div class="quarto-title-meta-contents">
-        <p class="affiliation">
-            <a href="https://www.tilburguniversity.edu/staff/m-j-vuorre">
-            Tilburg University
-            </a>
-          </p>
-      </div>
-  </div>
-
-<div class="quarto-title-meta">
-
-      
-    <div>
-    <div class="quarto-title-meta-heading">Published</div>
-    <div class="quarto-title-meta-contents">
-      <p class="date">2025-05-02</p>
-    </div>
-  </div>
-  
-    
-  </div>
-  
-<div>
-  <div class="abstract">
-    <div class="block-title">Abstract</div>
-    <p>This post shows how to fit a three-variable multilevel mediation model with brms.</p>
-  </div>
-</div>
-
-
-</header>
-
-
-<div class="cell" data-layout-align="center">
+<div class="cell">
 <details class="code-fold">
 <summary>R setup</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(knitr)</span>
+<div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(knitr)</span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(bmlm)</span>
 <span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(tinytable)</span>
 <span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(ggdist)</span>
@@ -313,7 +89,7 @@ window.Quarto = {
 <span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a>  <span class="at">tinytable_tt_digits =</span> <span class="dv">2</span>,</span>
 <span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a>  <span class="at">tinytable_format_num_fmt =</span> <span class="st">"decimal"</span>,</span>
 <span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a>  <span class="at">tinytable_format_num_zero =</span> <span class="cn">TRUE</span>,</span>
-<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a>  <span class="at">tinytable_tt_theme =</span> <span class="st">"spacing"</span></span>
+<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a>  <span class="at">tinytable_tt_theme =</span> <span class="st">"default"</span></span>
 <span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a>)</span>
 <span id="cb1-21"><a href="#cb1-21" aria-hidden="true" tabindex="-1"></a><span class="fu">theme_set</span>(</span>
 <span id="cb1-22"><a href="#cb1-22" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_linedraw</span>(<span class="at">base_size =</span> <span class="fu">if_else</span>(knitr<span class="sc">::</span><span class="fu">is_html_output</span>(), <span class="dv">10</span>, <span class="dv">12</span>)) <span class="sc">+</span></span>
@@ -330,166 +106,109 @@ window.Quarto = {
 <span id="cb1-33"><a href="#cb1-33" aria-hidden="true" tabindex="-1"></a>  out<span class="sc">$</span>fixed <span class="ot">&lt;-</span> out<span class="sc">$</span>fixed[, <span class="dv">1</span><span class="sc">:</span><span class="dv">4</span>]</span>
 <span id="cb1-34"><a href="#cb1-34" aria-hidden="true" tabindex="-1"></a>  out<span class="sc">$</span>spec_pars <span class="ot">&lt;-</span> out<span class="sc">$</span>spec_pars[, <span class="dv">1</span><span class="sc">:</span><span class="dv">4</span>]</span>
 <span id="cb1-35"><a href="#cb1-35" aria-hidden="true" tabindex="-1"></a>  out</span>
-<span id="cb1-36"><a href="#cb1-36" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb1-36"><a href="#cb1-36" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div>
 </details>
 </div>
-<section id="bmlm" class="level2">
-<h2 class="anchored" data-anchor-id="bmlm">bmlm</h2>
-<p>Back in 2016 I wrote an R package for bayesian estimation of a multivariate multilevel model for assessing a three-variable causal mediation model <span class="citation" data-cites="vuorreBmlmBayesianMultilevel2024">(<a href="#ref-vuorreBmlmBayesianMultilevel2024" role="doc-biblioref">Vuorre [2016] 2024</a>)</span>. In the abstract to the article that discussed the methodology, Niall Bolger and I wrote</p>
-<blockquote class="blockquote">
-<p>“Statistical mediation allows researchers to investigate potential causal effects of experimental manipulations through intervening variables. It is a powerful tool for assessing the presence and strength of postulated causal mechanisms. Although mediation is used in certain areas of psychology, it is rarely applied in cognitive psychology and neuroscience. One reason for the scarcity of applications is that these areas of psychology commonly employ within-subjects designs, and mediation models for within-subjects data is considerably more complicated than for between-subjects data. Here, we draw attention to the importance and ubiquity of mediational hypotheses in within-subjects designs, and we present a general and flexible software package for conducting Bayesian within-subjects mediation analyses in the R programming environment. We use experimental data from cognitive psychology to illustrate the benefits of within-subject mediation for theory testing and comparison.” <span class="citation" data-cites="vuorreWithinsubjectMediationAnalysis2017">(<a href="#ref-vuorreWithinsubjectMediationAnalysis2017" role="doc-biblioref">Vuorre and Bolger 2017</a>)</span></p>
+<h2 id="bmlm" class="anchored">bmlm</h2>
+<p>Back in 2016 I wrote an R package for bayesian estimation of a multivariate multilevel model for assessing a three-variable causal mediation model <span class="citation" data-cites="vuorreBmlmBayesianMultilevel2024">(Vuorre [2016] 2024)</span>. In the abstract to the article that discussed the methodology, Niall Bolger and I wrote</p>
+<blockquote>
+<p>“Statistical mediation allows researchers to investigate potential causal effects of experimental manipulations through intervening variables. It is a powerful tool for assessing the presence and strength of postulated causal mechanisms. Although mediation is used in certain areas of psychology, it is rarely applied in cognitive psychology and neuroscience. One reason for the scarcity of applications is that these areas of psychology commonly employ within-subjects designs, and mediation models for within-subjects data is considerably more complicated than for between-subjects data. Here, we draw attention to the importance and ubiquity of mediational hypotheses in within-subjects designs, and we present a general and flexible software package for conducting Bayesian within-subjects mediation analyses in the R programming environment. We use experimental data from cognitive psychology to illustrate the benefits of within-subject mediation for theory testing and comparison.” <span class="citation" data-cites="vuorreWithinsubjectMediationAnalysis2017">(Vuorre and Bolger 2017)</span></p>
 </blockquote>
-<p>I wrote the R package as an interface to a Stan <span class="citation" data-cites="standevelopmentteamStanModelingLanguage2024">(<a href="#ref-standevelopmentteamStanModelingLanguage2024" role="doc-biblioref">Team 2024</a>)</span> model because brms <span class="citation" data-cites="burkner_brms:_2017">(<a href="#ref-burkner_brms:_2017" role="doc-biblioref">Bürkner 2017a</a>)</span>—still in its early days—did not implement the kind of multivariate structure required by the model. Shortly afterwards, probably within a few months actually, Paul updated brms to fit the required model structure and bmlm as a standalone package lost much of its value. So whenever people email me about bmlm, I keep suggesting them to estimate their models with brms instead because it can do this, and so much more. (I’ve had a tutorial for this up at <a href="https://vuorre.com/brms-workshop/posts/mediation/" class="uri">https://vuorre.com/brms-workshop/posts/mediation/</a> but it’s difficult to find.)</p>
+<p>I wrote the R package as an interface to a Stan <span class="citation" data-cites="standevelopmentteamStanModelingLanguage2024">(Team 2024)</span> model because brms <span class="citation" data-cites="burkner_brms:_2017">(Bürkner 2017a)</span>—still in its early days—did not implement the kind of multivariate structure required by the model. Shortly afterwards, probably within a few months actually, Paul updated brms to fit the required model structure and bmlm as a standalone package lost much of its value. So whenever people email me about bmlm, I keep suggesting them to estimate their models with brms instead because it can do this, and so much more. (I’ve had a tutorial for this up at <a href="https://vuorre.com/brms-workshop/posts/mediation/" class="uri">https://vuorre.com/brms-workshop/posts/mediation/</a> but it’s difficult to find.)</p>
 <p>So in this post I’ll briefly show how to fit bmlm’s multilevel mediation model with brms, along with the required post-processing for computing the indirect effects, figures, etc.</p>
-</section>
-<section id="mediationa-word-of-caution" class="level2">
-<h2 class="anchored" data-anchor-id="mediationa-word-of-caution">Mediation—a word of caution</h2>
-<p>Mediation models are used to make causal claims from observational data. This is a complex and difficult endeavor, and all uses of mediation must appropriately wrestle with the implications and assumptions behind the models and claims that are being made. See <span class="citation" data-cites="greenEnoughAlreadyBlack2010">Green et al. (<a href="#ref-greenEnoughAlreadyBlack2010" role="doc-biblioref">2010</a>)</span> and <span class="citation" data-cites="rohrerThatsLotProcess2022">Rohrer et al. (<a href="#ref-rohrerThatsLotProcess2022" role="doc-biblioref">2022</a>)</span>.</p>
-</section>
-<section id="analysis" class="level2">
-<h2 class="anchored" data-anchor-id="analysis">Analysis</h2>
-<p>In one of bmlm’s <a href="https://vuorre.com/bmlm/articles/bmlm-blch9/bmlm-blch9.html">vignettes</a> we analyse an example data set from <a href="http://www.intensivelongitudinal.com/index.html">Intensive Longitudinal Methods: An Introduction to Diary and Experience Sampling Research</a> <span class="citation" data-cites="bolgerIntensiveLongitudinalMethods2013">(<a href="#ref-bolgerIntensiveLongitudinalMethods2013" role="doc-biblioref">Bolger and Laurenceau 2013</a>)</span>. The data, shown in <a href="#tbl-data" class="quarto-xref">Table&nbsp;1</a> and included in the bmlm package, indicate several (hypothetical) participants’ (<code>id</code>) work stressors (<code>fwkstrs</code>), work dissatisfaction (<code>fwkdis</code>), and relationship dissatisfaction (<code>freldis</code>) over several days of study.</p>
-<div class="cell" data-layout-align="center">
+<h2 id="mediationa-word-of-caution" class="anchored">Mediation—a word of caution</h2>
+<p>Mediation models are used to make causal claims from observational data. This is a complex and difficult endeavor, and all uses of mediation must appropriately wrestle with the implications and assumptions behind the models and claims that are being made. See <span class="citation" data-cites="greenEnoughAlreadyBlack2010">Green et al. (2010)</span> and <span class="citation" data-cites="rohrerThatsLotProcess2022">Rohrer et al. (2022)</span>.</p>
+<h2 id="analysis" class="anchored">Analysis</h2>
+<p>In one of bmlm’s <a href="https://vuorre.com/bmlm/articles/bmlm-blch9/bmlm-blch9.html">vignettes</a> we analyse an example data set from <a href="http://www.intensivelongitudinal.com/index.html">Intensive Longitudinal Methods: An Introduction to Diary and Experience Sampling Research</a> <span class="citation" data-cites="bolgerIntensiveLongitudinalMethods2013">(Bolger and Laurenceau 2013)</span>. The data, shown in <a href="#tbl-data" class="quarto-xref">Table&nbsp;1</a> and included in the bmlm package, indicate several (hypothetical) participants’ (<code>id</code>) work stressors (<code>fwkstrs</code>), work dissatisfaction (<code>fwkdis</code>), and relationship dissatisfaction (<code>freldis</code>) over several days of study.</p>
+<div class="cell">
 <details open="" class="code-fold">
 <summary>Code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>dat <span class="ot">&lt;-</span> <span class="fu">tibble</span>(BLch9)[, <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">3</span><span class="sc">:</span><span class="dv">5</span>)]</span>
-<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="fu">tt</span>(<span class="fu">head</span>(dat))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="sourceCode cell-code" id="cb2"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>dat <span class="ot">&lt;-</span> <span class="fu">tibble</span>(BLch9)[, <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">3</span><span class="sc">:</span><span class="dv">5</span>)]</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="fu">tt</span>(<span class="fu">head</span>(dat))</span></code></pre></div>
 </details>
-<div id="tbl-data" class="cell quarto-float quarto-figure quarto-figure-center anchored" data-layout-align="center">
-<figure class="quarto-float quarto-float-tbl figure">
+<div id="tbl-data" class="cell quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-data-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Table&nbsp;1: Six rows of example data.
 </figcaption>
 <div aria-describedby="tbl-data-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell-output-display">
-<!-- preamble start -->
+<script src="https://cdn.jsdelivr.net/gh/vincentarelbundock/tinytable@main/inst/tinytable.js"></script>
 
     <script>
-
-      function styleCell_eoh8jlys3cw7zjwdhmgn(i, j, css_id) {
-          var table = document.getElementById("tinytable_eoh8jlys3cw7zjwdhmgn");
-          var cell = table.rows[i]?.cells[j];  // Safe navigation to avoid errors
-          if (cell) {
-              console.log(`Styling cell at (${i}, ${j}) with class ${css_id}`);
-              cell.classList.add(css_id);
-          } else {
-              console.warn(`Cell at (${i}, ${j}) not found.`);
-          }
-      }
-      function insertSpanRow(i, colspan, content) {
-        var table = document.getElementById('tinytable_eoh8jlys3cw7zjwdhmgn');
-        var newRow = table.insertRow(i);
-        var newCell = newRow.insertCell(0);
-        newCell.setAttribute("colspan", colspan);
-        // newCell.innerText = content;
-        // this may be unsafe, but innerText does not interpret <br>
-        newCell.innerHTML = content;
-      }
-      function spanCell_eoh8jlys3cw7zjwdhmgn(i, j, rowspan, colspan) {
-        var table = document.getElementById("tinytable_eoh8jlys3cw7zjwdhmgn");
-        const targetRow = table.rows[i];
-        const targetCell = targetRow.cells[j];
-        for (let r = 0; r < rowspan; r++) {
-          // Only start deleting cells to the right for the first row (r == 0)
-          if (r === 0) {
-            // Delete cells to the right of the target cell in the first row
-            for (let c = colspan - 1; c > 0; c--) {
-              if (table.rows[i + r].cells[j + c]) {
-                table.rows[i + r].deleteCell(j + c);
-              }
-            }
-          }
-          // For rows below the first, delete starting from the target column
-          if (r > 0) {
-            for (let c = colspan - 1; c >= 0; c--) {
-              if (table.rows[i + r] && table.rows[i + r].cells[j]) {
-                table.rows[i + r].deleteCell(j);
-              }
-            }
-          }
-        }
-        // Set rowspan and colspan of the target cell
-        targetCell.rowSpan = rowspan;
-        targetCell.colSpan = colspan;
-      }
+      // Create table-specific functions using external factory
+      const tableFns_yc36adj7uhnu8broq74n = TinyTable.createTableFunctions("tinytable_yc36adj7uhnu8broq74n");
       // tinytable span after
       window.addEventListener('load', function () {
           var cellsToStyle = [
             // tinytable style arrays after
-          { positions: [ { i: 6, j: 3 },  ], css_id: 'tinytable_css_8vjghqn357rczv2973zp',}, 
-          { positions: [ { i: 1, j: 3 }, { i: 2, j: 3 }, { i: 3, j: 3 }, { i: 4, j: 3 }, { i: 5, j: 3 },  ], css_id: 'tinytable_css_94fmd97lxhw6xte0n6gc',}, 
-          { positions: [ { i: 0, j: 3 },  ], css_id: 'tinytable_css_w8friw6zvh8ut4jmougn',}, 
-          { positions: [ { i: 6, j: 1 }, { i: 6, j: 0 }, { i: 6, j: 2 },  ], css_id: 'tinytable_css_i5q4zaty3sbtfkmkbrbl',}, 
-          { positions: [ { i: 1, j: 0 }, { i: 4, j: 0 }, { i: 5, j: 0 }, { i: 2, j: 0 }, { i: 3, j: 0 }, { i: 1, j: 1 }, { i: 2, j: 1 }, { i: 3, j: 1 }, { i: 4, j: 1 }, { i: 5, j: 1 }, { i: 3, j: 2 }, { i: 4, j: 2 }, { i: 1, j: 2 }, { i: 2, j: 2 }, { i: 5, j: 2 },  ], css_id: 'tinytable_css_l4mp8nssb6qzogfxnxsz',}, 
-          { positions: [ { i: 0, j: 0 }, { i: 0, j: 2 }, { i: 0, j: 1 },  ], css_id: 'tinytable_css_oq1gc6yyzewwk7xfdc1l',}, 
+          { positions: [ { i: '6', j: 1 }, { i: '6', j: 2 }, { i: '6', j: 3 }, { i: '6', j: 4 } ], css_id: 'tinytable_css_0ykl7i31p8z8x8f07ysm',}, 
+          { positions: [ { i: '0', j: 1 }, { i: '0', j: 2 }, { i: '0', j: 3 }, { i: '0', j: 4 } ], css_id: 'tinytable_css_gxpq3tit7otw7r9km7m9',}, 
           ];
 
           // Loop over the arrays to style the cells
           cellsToStyle.forEach(function (group) {
               group.positions.forEach(function (cell) {
-                  styleCell_eoh8jlys3cw7zjwdhmgn(cell.i, cell.j, group.css_id);
+                  tableFns_yc36adj7uhnu8broq74n.styleCell(cell.i, cell.j, group.css_id);
               });
           });
       });
     </script>
 
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/vincentarelbundock/tinytable@main/inst/tinytable.css">
     <style>
-      /* tinytable css entries after */
-      .table td.tinytable_css_8vjghqn357rczv2973zp, .table th.tinytable_css_8vjghqn357rczv2973zp { border-bottom: solid #d3d8dc 0.1em; }
-      .table td.tinytable_css_94fmd97lxhw6xte0n6gc, .table th.tinytable_css_94fmd97lxhw6xte0n6gc { padding-bottom: 0.1em; }
-      .table td.tinytable_css_w8friw6zvh8ut4jmougn, .table th.tinytable_css_w8friw6zvh8ut4jmougn { border-bottom: solid #d3d8dc 0.1em; padding-bottom: 0.1em; }
-      .table td.tinytable_css_i5q4zaty3sbtfkmkbrbl, .table th.tinytable_css_i5q4zaty3sbtfkmkbrbl { border-bottom: solid #d3d8dc 0.1em; padding-right: 0.5em; }
-      .table td.tinytable_css_l4mp8nssb6qzogfxnxsz, .table th.tinytable_css_l4mp8nssb6qzogfxnxsz { padding-right: 0.5em; padding-bottom: 0.1em; }
-      .table td.tinytable_css_oq1gc6yyzewwk7xfdc1l, .table th.tinytable_css_oq1gc6yyzewwk7xfdc1l { border-bottom: solid #d3d8dc 0.1em; padding-right: 0.5em; padding-bottom: 0.1em; }
+    /* tinytable css entries after */
+    #tinytable_yc36adj7uhnu8broq74n td.tinytable_css_0ykl7i31p8z8x8f07ysm, #tinytable_yc36adj7uhnu8broq74n th.tinytable_css_0ykl7i31p8z8x8f07ysm {  position: relative; --border-bottom: 1; --border-left: 0; --border-right: 0; --border-top: 0; --line-color-bottom: var(--tt-line-color); --line-color-left: var(--tt-line-color); --line-color-right: var(--tt-line-color); --line-color-top: var(--tt-line-color); --line-width-bottom: 0.08em; --line-width-left: 0.1em; --line-width-right: 0.1em; --line-width-top: 0.1em; --line-type-bottom: solid; --line-type-left: solid; --line-type-right: solid; --line-type-top: solid; --trim-bottom-left: 0%; --trim-bottom-right: 0%; --trim-left-bottom: 0%; --trim-left-top: 0%; --trim-right-bottom: 0%; --trim-right-top: 0%; --trim-top-left: 0%; --trim-top-right: 0%;  }
+    #tinytable_yc36adj7uhnu8broq74n td.tinytable_css_gxpq3tit7otw7r9km7m9, #tinytable_yc36adj7uhnu8broq74n th.tinytable_css_gxpq3tit7otw7r9km7m9 {  position: relative; --border-bottom: 1; --border-left: 0; --border-right: 0; --border-top: 1; --line-color-bottom: var(--tt-line-color); --line-color-left: var(--tt-line-color); --line-color-right: var(--tt-line-color); --line-color-top: var(--tt-line-color); --line-width-bottom: 0.05em; --line-width-left: 0.1em; --line-width-right: 0.1em; --line-width-top: 0.08em; --line-type-bottom: solid; --line-type-left: solid; --line-type-right: solid; --line-type-top: solid; --trim-bottom-left: 0%; --trim-bottom-right: 0%; --trim-left-bottom: 0%; --trim-left-top: 0%; --trim-right-bottom: 0%; --trim-right-top: 0%; --trim-top-left: 0%; --trim-top-right: 0%;  }
     </style>
     <div class="container">
-      <table class="table table-borderless" id="tinytable_eoh8jlys3cw7zjwdhmgn" style="width: auto; margin-left: auto; margin-right: auto;" data-quarto-disable-processing="true">
-        <thead>
+      <table class="tinytable" id="tinytable_yc36adj7uhnu8broq74n" style="width: auto; margin-left: auto; margin-right: auto;" data-quarto-disable-processing="true">
         
+        <thead>
               <tr>
-                <th scope="col">id</th>
-                <th scope="col">fwkstrs</th>
-                <th scope="col">fwkdis</th>
-                <th scope="col">freldis</th>
+                <th scope="col" data-row="0" data-col="1">id</th>
+                <th scope="col" data-row="0" data-col="2">fwkstrs</th>
+                <th scope="col" data-row="0" data-col="3">fwkdis</th>
+                <th scope="col" data-row="0" data-col="4">freldis</th>
               </tr>
         </thead>
         
         <tbody>
                 <tr>
-                  <td>101</td>
-                  <td>3</td>
-                  <td>5.59</td>
-                  <td>3.03</td>
+                  <td data-row="1" data-col="1">101</td>
+                  <td data-row="1" data-col="2">3</td>
+                  <td data-row="1" data-col="3">5.59</td>
+                  <td data-row="1" data-col="4">3.03</td>
                 </tr>
                 <tr>
-                  <td>101</td>
-                  <td>3</td>
-                  <td>5.54</td>
-                  <td>4.62</td>
+                  <td data-row="2" data-col="1">101</td>
+                  <td data-row="2" data-col="2">3</td>
+                  <td data-row="2" data-col="3">5.54</td>
+                  <td data-row="2" data-col="4">4.62</td>
                 </tr>
                 <tr>
-                  <td>101</td>
-                  <td>3</td>
-                  <td>3.89</td>
-                  <td>2.85</td>
+                  <td data-row="3" data-col="1">101</td>
+                  <td data-row="3" data-col="2">3</td>
+                  <td data-row="3" data-col="3">3.89</td>
+                  <td data-row="3" data-col="4">2.85</td>
                 </tr>
                 <tr>
-                  <td>101</td>
-                  <td>4</td>
-                  <td>5.35</td>
-                  <td>6.40</td>
+                  <td data-row="4" data-col="1">101</td>
+                  <td data-row="4" data-col="2">4</td>
+                  <td data-row="4" data-col="3">5.35</td>
+                  <td data-row="4" data-col="4">6.40</td>
                 </tr>
                 <tr>
-                  <td>101</td>
-                  <td>1</td>
-                  <td>4.48</td>
-                  <td>2.54</td>
+                  <td data-row="5" data-col="1">101</td>
+                  <td data-row="5" data-col="2">1</td>
+                  <td data-row="5" data-col="3">4.48</td>
+                  <td data-row="5" data-col="4">2.54</td>
                 </tr>
                 <tr>
-                  <td>101</td>
-                  <td>2</td>
-                  <td>3.34</td>
-                  <td>5.16</td>
+                  <td data-row="6" data-col="1">101</td>
+                  <td data-row="6" data-col="2">2</td>
+                  <td data-row="6" data-col="3">3.34</td>
+                  <td data-row="6" data-col="4">5.16</td>
                 </tr>
         </tbody>
       </table>
@@ -501,13 +220,12 @@ Table&nbsp;1: Six rows of example data.
 </div>
 </div>
 <p>To see how the full analysis is conducted with bmlm, please see the vignette (<a href="https://vuorre.com/bmlm/articles/bmlm-blch9/bmlm-blch9.html" class="uri">https://vuorre.com/bmlm/articles/bmlm-blch9/bmlm-blch9.html</a>). Here, we implement the analysis without the use of bmlm’s functions.</p>
-<section id="data-preparation" class="level3">
-<h3 class="anchored" data-anchor-id="data-preparation">Data preparation</h3>
+<h3 id="data-preparation" class="anchored">Data preparation</h3>
 <p>First, we must isolate the within-person deviations of the key variables. We consider work stressors to be the independent variable, work dissatisfaction the mediator, and relationship dissatisfaction the outcome variable, and label them accordingly as <code>x</code>, <code>m</code>, and <code>y</code> for brevity.</p>
-<div class="cell" data-layout-align="center">
+<div class="cell">
 <details open="" class="code-fold">
 <summary>Code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>dat <span class="ot">&lt;-</span> dat <span class="sc">|&gt;</span></span>
+<div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>dat <span class="ot">&lt;-</span> dat <span class="sc">|&gt;</span></span>
 <span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(</span>
 <span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>    <span class="at">x =</span> fwkstrs <span class="sc">-</span> <span class="fu">mean</span>(fwkstrs, <span class="at">na.rm =</span> <span class="cn">TRUE</span>),</span>
 <span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>    <span class="at">m =</span> fwkdis <span class="sc">-</span> <span class="fu">mean</span>(fwkdis, <span class="at">na.rm =</span> <span class="cn">TRUE</span>),</span>
@@ -515,143 +233,91 @@ Table&nbsp;1: Six rows of example data.
 <span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>    <span class="at">.by =</span> id,</span>
 <span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>    <span class="at">.keep =</span> <span class="st">"unused"</span></span>
 <span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a>  )</span>
-<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a><span class="fu">tt</span>(<span class="fu">head</span>(dat))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a><span class="fu">tt</span>(<span class="fu">head</span>(dat))</span></code></pre></div>
 </details>
-<div id="tbl-data-centered" class="cell quarto-float quarto-figure quarto-figure-center anchored" data-layout-align="center">
-<figure class="quarto-float quarto-float-tbl figure">
+<div id="tbl-data-centered" class="cell quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-data-centered-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Table&nbsp;2: Subject-mean centered variables.
 </figcaption>
 <div aria-describedby="tbl-data-centered-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell-output-display">
-<!-- preamble start -->
+<script src="https://cdn.jsdelivr.net/gh/vincentarelbundock/tinytable@main/inst/tinytable.js"></script>
 
     <script>
-
-      function styleCell_pgco63nyzc9o0lg6dkis(i, j, css_id) {
-          var table = document.getElementById("tinytable_pgco63nyzc9o0lg6dkis");
-          var cell = table.rows[i]?.cells[j];  // Safe navigation to avoid errors
-          if (cell) {
-              console.log(`Styling cell at (${i}, ${j}) with class ${css_id}`);
-              cell.classList.add(css_id);
-          } else {
-              console.warn(`Cell at (${i}, ${j}) not found.`);
-          }
-      }
-      function insertSpanRow(i, colspan, content) {
-        var table = document.getElementById('tinytable_pgco63nyzc9o0lg6dkis');
-        var newRow = table.insertRow(i);
-        var newCell = newRow.insertCell(0);
-        newCell.setAttribute("colspan", colspan);
-        // newCell.innerText = content;
-        // this may be unsafe, but innerText does not interpret <br>
-        newCell.innerHTML = content;
-      }
-      function spanCell_pgco63nyzc9o0lg6dkis(i, j, rowspan, colspan) {
-        var table = document.getElementById("tinytable_pgco63nyzc9o0lg6dkis");
-        const targetRow = table.rows[i];
-        const targetCell = targetRow.cells[j];
-        for (let r = 0; r < rowspan; r++) {
-          // Only start deleting cells to the right for the first row (r == 0)
-          if (r === 0) {
-            // Delete cells to the right of the target cell in the first row
-            for (let c = colspan - 1; c > 0; c--) {
-              if (table.rows[i + r].cells[j + c]) {
-                table.rows[i + r].deleteCell(j + c);
-              }
-            }
-          }
-          // For rows below the first, delete starting from the target column
-          if (r > 0) {
-            for (let c = colspan - 1; c >= 0; c--) {
-              if (table.rows[i + r] && table.rows[i + r].cells[j]) {
-                table.rows[i + r].deleteCell(j);
-              }
-            }
-          }
-        }
-        // Set rowspan and colspan of the target cell
-        targetCell.rowSpan = rowspan;
-        targetCell.colSpan = colspan;
-      }
+      // Create table-specific functions using external factory
+      const tableFns_g3190tlw0bbjsppg7wmt = TinyTable.createTableFunctions("tinytable_g3190tlw0bbjsppg7wmt");
       // tinytable span after
       window.addEventListener('load', function () {
           var cellsToStyle = [
             // tinytable style arrays after
-          { positions: [ { i: 6, j: 3 },  ], css_id: 'tinytable_css_batdaydnruq3dz1wyokp',}, 
-          { positions: [ { i: 1, j: 3 }, { i: 2, j: 3 }, { i: 3, j: 3 }, { i: 4, j: 3 }, { i: 5, j: 3 },  ], css_id: 'tinytable_css_y8daes8a1rqii11r3pqv',}, 
-          { positions: [ { i: 0, j: 3 },  ], css_id: 'tinytable_css_cf6e7mzgfkot1tm7lvty',}, 
-          { positions: [ { i: 6, j: 1 }, { i: 6, j: 0 }, { i: 6, j: 2 },  ], css_id: 'tinytable_css_j9m5zdulaccvg7m17be5',}, 
-          { positions: [ { i: 1, j: 0 }, { i: 4, j: 0 }, { i: 5, j: 0 }, { i: 2, j: 0 }, { i: 3, j: 0 }, { i: 1, j: 1 }, { i: 2, j: 1 }, { i: 3, j: 1 }, { i: 4, j: 1 }, { i: 5, j: 1 }, { i: 3, j: 2 }, { i: 4, j: 2 }, { i: 1, j: 2 }, { i: 2, j: 2 }, { i: 5, j: 2 },  ], css_id: 'tinytable_css_r0snu42h15tiudf5l9zz',}, 
-          { positions: [ { i: 0, j: 0 }, { i: 0, j: 2 }, { i: 0, j: 1 },  ], css_id: 'tinytable_css_ye0c0qajwpnjjls8ceom',}, 
+          { positions: [ { i: '6', j: 1 }, { i: '6', j: 2 }, { i: '6', j: 3 }, { i: '6', j: 4 } ], css_id: 'tinytable_css_zd8ybq0l8h96nh8sgnk6',}, 
+          { positions: [ { i: '0', j: 1 }, { i: '0', j: 2 }, { i: '0', j: 3 }, { i: '0', j: 4 } ], css_id: 'tinytable_css_esjqy2c773gph10xaxuc',}, 
           ];
 
           // Loop over the arrays to style the cells
           cellsToStyle.forEach(function (group) {
               group.positions.forEach(function (cell) {
-                  styleCell_pgco63nyzc9o0lg6dkis(cell.i, cell.j, group.css_id);
+                  tableFns_g3190tlw0bbjsppg7wmt.styleCell(cell.i, cell.j, group.css_id);
               });
           });
       });
     </script>
 
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/vincentarelbundock/tinytable@main/inst/tinytable.css">
     <style>
-      /* tinytable css entries after */
-      .table td.tinytable_css_batdaydnruq3dz1wyokp, .table th.tinytable_css_batdaydnruq3dz1wyokp { border-bottom: solid #d3d8dc 0.1em; }
-      .table td.tinytable_css_y8daes8a1rqii11r3pqv, .table th.tinytable_css_y8daes8a1rqii11r3pqv { padding-bottom: 0.1em; }
-      .table td.tinytable_css_cf6e7mzgfkot1tm7lvty, .table th.tinytable_css_cf6e7mzgfkot1tm7lvty { border-bottom: solid #d3d8dc 0.1em; padding-bottom: 0.1em; }
-      .table td.tinytable_css_j9m5zdulaccvg7m17be5, .table th.tinytable_css_j9m5zdulaccvg7m17be5 { border-bottom: solid #d3d8dc 0.1em; padding-right: 0.5em; }
-      .table td.tinytable_css_r0snu42h15tiudf5l9zz, .table th.tinytable_css_r0snu42h15tiudf5l9zz { padding-right: 0.5em; padding-bottom: 0.1em; }
-      .table td.tinytable_css_ye0c0qajwpnjjls8ceom, .table th.tinytable_css_ye0c0qajwpnjjls8ceom { border-bottom: solid #d3d8dc 0.1em; padding-right: 0.5em; padding-bottom: 0.1em; }
+    /* tinytable css entries after */
+    #tinytable_g3190tlw0bbjsppg7wmt td.tinytable_css_zd8ybq0l8h96nh8sgnk6, #tinytable_g3190tlw0bbjsppg7wmt th.tinytable_css_zd8ybq0l8h96nh8sgnk6 {  position: relative; --border-bottom: 1; --border-left: 0; --border-right: 0; --border-top: 0; --line-color-bottom: var(--tt-line-color); --line-color-left: var(--tt-line-color); --line-color-right: var(--tt-line-color); --line-color-top: var(--tt-line-color); --line-width-bottom: 0.08em; --line-width-left: 0.1em; --line-width-right: 0.1em; --line-width-top: 0.1em; --line-type-bottom: solid; --line-type-left: solid; --line-type-right: solid; --line-type-top: solid; --trim-bottom-left: 0%; --trim-bottom-right: 0%; --trim-left-bottom: 0%; --trim-left-top: 0%; --trim-right-bottom: 0%; --trim-right-top: 0%; --trim-top-left: 0%; --trim-top-right: 0%;  }
+    #tinytable_g3190tlw0bbjsppg7wmt td.tinytable_css_esjqy2c773gph10xaxuc, #tinytable_g3190tlw0bbjsppg7wmt th.tinytable_css_esjqy2c773gph10xaxuc {  position: relative; --border-bottom: 1; --border-left: 0; --border-right: 0; --border-top: 1; --line-color-bottom: var(--tt-line-color); --line-color-left: var(--tt-line-color); --line-color-right: var(--tt-line-color); --line-color-top: var(--tt-line-color); --line-width-bottom: 0.05em; --line-width-left: 0.1em; --line-width-right: 0.1em; --line-width-top: 0.08em; --line-type-bottom: solid; --line-type-left: solid; --line-type-right: solid; --line-type-top: solid; --trim-bottom-left: 0%; --trim-bottom-right: 0%; --trim-left-bottom: 0%; --trim-left-top: 0%; --trim-right-bottom: 0%; --trim-right-top: 0%; --trim-top-left: 0%; --trim-top-right: 0%;  }
     </style>
     <div class="container">
-      <table class="table table-borderless" id="tinytable_pgco63nyzc9o0lg6dkis" style="width: auto; margin-left: auto; margin-right: auto;" data-quarto-disable-processing="true">
-        <thead>
+      <table class="tinytable" id="tinytable_g3190tlw0bbjsppg7wmt" style="width: auto; margin-left: auto; margin-right: auto;" data-quarto-disable-processing="true">
         
+        <thead>
               <tr>
-                <th scope="col">id</th>
-                <th scope="col">x</th>
-                <th scope="col">m</th>
-                <th scope="col">y</th>
+                <th scope="col" data-row="0" data-col="1">id</th>
+                <th scope="col" data-row="0" data-col="2">x</th>
+                <th scope="col" data-row="0" data-col="3">m</th>
+                <th scope="col" data-row="0" data-col="4">y</th>
               </tr>
         </thead>
         
         <tbody>
                 <tr>
-                  <td>101</td>
-                  <td>0.33</td>
-                  <td>0.98</td>
-                  <td>-1.44</td>
+                  <td data-row="1" data-col="1">101</td>
+                  <td data-row="1" data-col="2">0.33</td>
+                  <td data-row="1" data-col="3">0.98</td>
+                  <td data-row="1" data-col="4">-1.44</td>
                 </tr>
                 <tr>
-                  <td>101</td>
-                  <td>0.33</td>
-                  <td>0.93</td>
-                  <td>0.14</td>
+                  <td data-row="2" data-col="1">101</td>
+                  <td data-row="2" data-col="2">0.33</td>
+                  <td data-row="2" data-col="3">0.93</td>
+                  <td data-row="2" data-col="4">0.14</td>
                 </tr>
                 <tr>
-                  <td>101</td>
-                  <td>0.33</td>
-                  <td>-0.72</td>
-                  <td>-1.63</td>
+                  <td data-row="3" data-col="1">101</td>
+                  <td data-row="3" data-col="2">0.33</td>
+                  <td data-row="3" data-col="3">-0.72</td>
+                  <td data-row="3" data-col="4">-1.63</td>
                 </tr>
                 <tr>
-                  <td>101</td>
-                  <td>1.33</td>
-                  <td>0.75</td>
-                  <td>1.92</td>
+                  <td data-row="4" data-col="1">101</td>
+                  <td data-row="4" data-col="2">1.33</td>
+                  <td data-row="4" data-col="3">0.75</td>
+                  <td data-row="4" data-col="4">1.92</td>
                 </tr>
                 <tr>
-                  <td>101</td>
-                  <td>-1.67</td>
-                  <td>-0.12</td>
-                  <td>-1.93</td>
+                  <td data-row="5" data-col="1">101</td>
+                  <td data-row="5" data-col="2">-1.67</td>
+                  <td data-row="5" data-col="3">-0.12</td>
+                  <td data-row="5" data-col="4">-1.93</td>
                 </tr>
                 <tr>
-                  <td>101</td>
-                  <td>-0.67</td>
-                  <td>-1.27</td>
-                  <td>0.69</td>
+                  <td data-row="6" data-col="1">101</td>
+                  <td data-row="6" data-col="2">-0.67</td>
+                  <td data-row="6" data-col="3">-1.27</td>
+                  <td data-row="6" data-col="4">0.69</td>
                 </tr>
         </tbody>
       </table>
@@ -662,14 +328,12 @@ Table&nbsp;2: Subject-mean centered variables.
 </figure>
 </div>
 </div>
-</section>
-<section id="model-fitting" class="level3">
-<h3 class="anchored" data-anchor-id="model-fitting">Model fitting</h3>
+<h3 id="model-fitting" class="anchored">Model fitting</h3>
 <p>The model comprises of two regression formulas that share a variance-covariance matrix for the random effects (the <code>| p |</code> syntax). Notice that I have optimized my MCMC sampler options in an environment files and using <code>options()</code> as <a href="https://vuorre.com/posts/sdt-regression/#tips-for-estimating-models-with-brm-1">shown here</a>. In addition to directly connecting this model to the underlying regressions, brms estimates the model faster than bmlm (and allows using better priors, omitted here).</p>
-<div class="cell" data-layout-align="center">
+<div class="cell">
 <details open="" class="code-fold">
 <summary>Code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>path_m <span class="ot">&lt;-</span> <span class="fu">bf</span>(</span>
+<div class="sourceCode cell-code" id="cb4"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>path_m <span class="ot">&lt;-</span> <span class="fu">bf</span>(</span>
 <span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>  m <span class="sc">~</span> x <span class="sc">+</span> (x <span class="sc">|</span> p <span class="sc">|</span> id)</span>
 <span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>)</span>
 <span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>path_y <span class="ot">&lt;-</span> <span class="fu">bf</span>(</span>
@@ -679,18 +343,16 @@ Table&nbsp;2: Subject-mean centered variables.
 <span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a>  path_m <span class="sc">+</span> path_y <span class="sc">+</span> <span class="fu">set_rescor</span>(<span class="cn">FALSE</span>),</span>
 <span id="cb4-9"><a href="#cb4-9" aria-hidden="true" tabindex="-1"></a>  <span class="at">data =</span> dat,</span>
 <span id="cb4-10"><a href="#cb4-10" aria-hidden="true" tabindex="-1"></a>  <span class="at">file =</span> <span class="st">"cache/fit"</span></span>
-<span id="cb4-11"><a href="#cb4-11" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb4-11"><a href="#cb4-11" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div>
 </details>
 </div>
-</section>
-<section id="model-summary" class="level3">
-<h3 class="anchored" data-anchor-id="model-summary">Model summary</h3>
+<h3 id="model-summary" class="anchored">Model summary</h3>
 <p>The model parameters directly gives us the x -&gt; m (<code>m_x</code>, called <code>a</code> in bmlm), x -&gt; y (<code>y_m</code>, called <code>c'</code> or <code>cp</code> in bmlm) and m -&gt; y (<code>y_m</code>, called <code>b</code> in bmlm) path coefficients. These precisely match <a href="https://vuorre.com/bmlm/articles/bmlm-blch9/bmlm-blch9.html#summarize-fitted-model">bmlm’s estimates</a>.</p>
-<div class="cell" data-layout-align="center">
+<div class="cell">
 <div class="cell-output cell-output-stdout">
 <pre><code> Family: MV(gaussian, gaussian) 
-  Links: mu = identity; sigma = identity
-         mu = identity; sigma = identity 
+  Links: mu = identity
+         mu = identity 
 Formula: m ~ x + (x | p | id) 
          y ~ x + m + (x + m | p | id) 
    Data: dat (Number of observations: 2100) 
@@ -728,14 +390,12 @@ sigma_m     1.09      0.02     1.06     1.13
 sigma_y     0.93      0.01     0.90     0.96</code></pre>
 </div>
 </div>
-</section>
-<section id="mediation-parameters" class="level3">
-<h3 class="anchored" data-anchor-id="mediation-parameters">Mediation parameters</h3>
-<p>To get the additional mediation metrics (the indirect effect, the total effect, and others), we simply wrangle the model’s posterior samples. The indirect effect, or “mediated effect” is <span class="math inline">\(me = ab + \sigma_{{a_j}{b_j}}\)</span>, or the population-level <code>m_x</code> times the population-level <code>y_m</code> plus the covariance of the person-level <code>m_x</code> and <code>y_m</code>s. The total effect is then <span class="math inline">\(c = me + c'\)</span>. The proportion of the total effect that is mediated is <span class="math inline">\(me / c\)</span>. While wrangling the variables below, I rename them for clarity.</p>
-<div class="cell" data-layout-align="center">
+<h3 id="mediation-parameters" class="anchored">Mediation parameters</h3>
+<p>To get the additional mediation metrics (the indirect effect, the total effect, and others), we simply wrangle the model’s posterior samples. The indirect effect, or “mediated effect” is <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi><mi>e</mi><mo>=</mo><mi>a</mi><mi>b</mi><mo>+</mo><msub><mi>σ</mi><mrow><msub><mi>a</mi><mi>j</mi></msub><msub><mi>b</mi><mi>j</mi></msub></mrow></msub></mrow><annotation encoding="application/x-tex">me = ab + \sigma_{{a_j}{b_j}}</annotation></semantics></math>, or the population-level <code>m_x</code> times the population-level <code>y_m</code> plus the covariance of the person-level <code>m_x</code> and <code>y_m</code>s. The total effect is then <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>c</mi><mo>=</mo><mi>m</mi><mi>e</mi><mo>+</mo><msup><mi>c</mi><mo>′</mo></msup></mrow><annotation encoding="application/x-tex">c = me + c'</annotation></semantics></math>. The proportion of the total effect that is mediated is <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi><mi>e</mi><mi>/</mi><mi>c</mi></mrow><annotation encoding="application/x-tex">me / c</annotation></semantics></math>. While wrangling the variables below, I rename them for clarity.</p>
+<div class="cell">
 <details open="" class="code-fold">
 <summary>Code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>draws <span class="ot">&lt;-</span> <span class="fu">as_draws_df</span>(</span>
+<div class="sourceCode cell-code" id="cb6"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>draws <span class="ot">&lt;-</span> <span class="fu">as_draws_df</span>(</span>
 <span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>  fit,</span>
 <span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">variable =</span> <span class="fu">c</span>(</span>
 <span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a>    <span class="st">"b_m_x"</span>,</span>
@@ -755,170 +415,118 @@ sigma_y     0.93      0.01     0.90     0.96</code></pre>
 <span id="cb6-18"><a href="#cb6-18" aria-hidden="true" tabindex="-1"></a>    <span class="at">c =</span> me <span class="sc">+</span> cp,</span>
 <span id="cb6-19"><a href="#cb6-19" aria-hidden="true" tabindex="-1"></a>    <span class="at">pme =</span> me <span class="sc">/</span> c,</span>
 <span id="cb6-20"><a href="#cb6-20" aria-hidden="true" tabindex="-1"></a>    <span class="at">.keep =</span> <span class="st">"unused"</span></span>
-<span id="cb6-21"><a href="#cb6-21" aria-hidden="true" tabindex="-1"></a>  )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb6-21"><a href="#cb6-21" aria-hidden="true" tabindex="-1"></a>  )</span></code></pre></div>
 </details>
 </div>
 <p><code>draws</code> now contains the posterior draws of the key population-level effects, which we summarize below.</p>
-<div class="cell" data-layout-align="center">
+<div class="cell">
 <details open="" class="code-fold">
 <summary>Code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>draws <span class="sc">|&gt;</span></span>
+<div class="sourceCode cell-code" id="cb7"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>draws <span class="sc">|&gt;</span></span>
 <span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarise_draws</span>(</span>
 <span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>    mean,</span>
 <span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a>    sd,</span>
 <span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a>    <span class="sc">~</span> <span class="fu">quantile2</span>(.x, <span class="at">probs =</span> <span class="fu">c</span>(.<span class="dv">025</span>, .<span class="dv">975</span>))</span>
 <span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">|&gt;</span></span>
-<span id="cb7-7"><a href="#cb7-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">tt</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb7-7"><a href="#cb7-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">tt</span>()</span></code></pre></div>
 </details>
-<div id="tbl-draws" class="cell quarto-float quarto-figure quarto-figure-center anchored" data-layout-align="center">
-<figure class="quarto-float quarto-float-tbl figure">
+<div id="tbl-draws" class="cell quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-draws-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Table&nbsp;3: Summaries of key quantities posterior draws.
 </figcaption>
 <div aria-describedby="tbl-draws-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell-output-display">
-<!-- preamble start -->
+<script src="https://cdn.jsdelivr.net/gh/vincentarelbundock/tinytable@main/inst/tinytable.js"></script>
 
     <script>
-
-      function styleCell_9ne3z7z3apab2x7ppoiv(i, j, css_id) {
-          var table = document.getElementById("tinytable_9ne3z7z3apab2x7ppoiv");
-          var cell = table.rows[i]?.cells[j];  // Safe navigation to avoid errors
-          if (cell) {
-              console.log(`Styling cell at (${i}, ${j}) with class ${css_id}`);
-              cell.classList.add(css_id);
-          } else {
-              console.warn(`Cell at (${i}, ${j}) not found.`);
-          }
-      }
-      function insertSpanRow(i, colspan, content) {
-        var table = document.getElementById('tinytable_9ne3z7z3apab2x7ppoiv');
-        var newRow = table.insertRow(i);
-        var newCell = newRow.insertCell(0);
-        newCell.setAttribute("colspan", colspan);
-        // newCell.innerText = content;
-        // this may be unsafe, but innerText does not interpret <br>
-        newCell.innerHTML = content;
-      }
-      function spanCell_9ne3z7z3apab2x7ppoiv(i, j, rowspan, colspan) {
-        var table = document.getElementById("tinytable_9ne3z7z3apab2x7ppoiv");
-        const targetRow = table.rows[i];
-        const targetCell = targetRow.cells[j];
-        for (let r = 0; r < rowspan; r++) {
-          // Only start deleting cells to the right for the first row (r == 0)
-          if (r === 0) {
-            // Delete cells to the right of the target cell in the first row
-            for (let c = colspan - 1; c > 0; c--) {
-              if (table.rows[i + r].cells[j + c]) {
-                table.rows[i + r].deleteCell(j + c);
-              }
-            }
-          }
-          // For rows below the first, delete starting from the target column
-          if (r > 0) {
-            for (let c = colspan - 1; c >= 0; c--) {
-              if (table.rows[i + r] && table.rows[i + r].cells[j]) {
-                table.rows[i + r].deleteCell(j);
-              }
-            }
-          }
-        }
-        // Set rowspan and colspan of the target cell
-        targetCell.rowSpan = rowspan;
-        targetCell.colSpan = colspan;
-      }
+      // Create table-specific functions using external factory
+      const tableFns_xd6ne117ymwbgvhyv0bk = TinyTable.createTableFunctions("tinytable_xd6ne117ymwbgvhyv0bk");
       // tinytable span after
       window.addEventListener('load', function () {
           var cellsToStyle = [
             // tinytable style arrays after
-          { positions: [ { i: 7, j: 4 },  ], css_id: 'tinytable_css_9sbwgg9y8i9sljcjsz7a',}, 
-          { positions: [ { i: 1, j: 4 }, { i: 2, j: 4 }, { i: 3, j: 4 }, { i: 4, j: 4 }, { i: 5, j: 4 }, { i: 6, j: 4 },  ], css_id: 'tinytable_css_o44wub71q9lm4prvcrem',}, 
-          { positions: [ { i: 0, j: 4 },  ], css_id: 'tinytable_css_jn4odwj438j75w65pfwg',}, 
-          { positions: [ { i: 7, j: 0 }, { i: 7, j: 2 }, { i: 7, j: 1 }, { i: 7, j: 3 },  ], css_id: 'tinytable_css_a5e3xozfm5cmc2nxyqj5',}, 
-          { positions: [ { i: 1, j: 0 }, { i: 2, j: 0 }, { i: 5, j: 0 }, { i: 6, j: 0 }, { i: 4, j: 0 }, { i: 1, j: 1 }, { i: 2, j: 1 }, { i: 4, j: 2 }, { i: 4, j: 1 }, { i: 5, j: 1 }, { i: 6, j: 1 }, { i: 4, j: 3 }, { i: 3, j: 0 }, { i: 1, j: 2 }, { i: 2, j: 2 }, { i: 3, j: 2 }, { i: 3, j: 1 }, { i: 5, j: 2 }, { i: 6, j: 2 }, { i: 3, j: 3 }, { i: 1, j: 3 }, { i: 2, j: 3 }, { i: 5, j: 3 }, { i: 6, j: 3 },  ], css_id: 'tinytable_css_s3l0cd1yqja0kqhoiazz',}, 
-          { positions: [ { i: 0, j: 0 }, { i: 0, j: 2 }, { i: 0, j: 1 }, { i: 0, j: 3 },  ], css_id: 'tinytable_css_pamd1a611pw8y7feogd3',}, 
+          { positions: [ { i: '7', j: 1 }, { i: '7', j: 2 }, { i: '7', j: 3 }, { i: '7', j: 4 }, { i: '7', j: 5 } ], css_id: 'tinytable_css_fnrejebi5d3esh1n9x8l',}, 
+          { positions: [ { i: '0', j: 1 }, { i: '0', j: 2 }, { i: '0', j: 3 }, { i: '0', j: 4 }, { i: '0', j: 5 } ], css_id: 'tinytable_css_mxdsica53ybuazhc1fp5',}, 
           ];
 
           // Loop over the arrays to style the cells
           cellsToStyle.forEach(function (group) {
               group.positions.forEach(function (cell) {
-                  styleCell_9ne3z7z3apab2x7ppoiv(cell.i, cell.j, group.css_id);
+                  tableFns_xd6ne117ymwbgvhyv0bk.styleCell(cell.i, cell.j, group.css_id);
               });
           });
       });
     </script>
 
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/vincentarelbundock/tinytable@main/inst/tinytable.css">
     <style>
-      /* tinytable css entries after */
-      .table td.tinytable_css_9sbwgg9y8i9sljcjsz7a, .table th.tinytable_css_9sbwgg9y8i9sljcjsz7a { border-bottom: solid #d3d8dc 0.1em; }
-      .table td.tinytable_css_o44wub71q9lm4prvcrem, .table th.tinytable_css_o44wub71q9lm4prvcrem { padding-bottom: 0.1em; }
-      .table td.tinytable_css_jn4odwj438j75w65pfwg, .table th.tinytable_css_jn4odwj438j75w65pfwg { border-bottom: solid #d3d8dc 0.1em; padding-bottom: 0.1em; }
-      .table td.tinytable_css_a5e3xozfm5cmc2nxyqj5, .table th.tinytable_css_a5e3xozfm5cmc2nxyqj5 { border-bottom: solid #d3d8dc 0.1em; padding-right: 0.5em; }
-      .table td.tinytable_css_s3l0cd1yqja0kqhoiazz, .table th.tinytable_css_s3l0cd1yqja0kqhoiazz { padding-right: 0.5em; padding-bottom: 0.1em; }
-      .table td.tinytable_css_pamd1a611pw8y7feogd3, .table th.tinytable_css_pamd1a611pw8y7feogd3 { border-bottom: solid #d3d8dc 0.1em; padding-right: 0.5em; padding-bottom: 0.1em; }
+    /* tinytable css entries after */
+    #tinytable_xd6ne117ymwbgvhyv0bk td.tinytable_css_fnrejebi5d3esh1n9x8l, #tinytable_xd6ne117ymwbgvhyv0bk th.tinytable_css_fnrejebi5d3esh1n9x8l {  position: relative; --border-bottom: 1; --border-left: 0; --border-right: 0; --border-top: 0; --line-color-bottom: var(--tt-line-color); --line-color-left: var(--tt-line-color); --line-color-right: var(--tt-line-color); --line-color-top: var(--tt-line-color); --line-width-bottom: 0.08em; --line-width-left: 0.1em; --line-width-right: 0.1em; --line-width-top: 0.1em; --line-type-bottom: solid; --line-type-left: solid; --line-type-right: solid; --line-type-top: solid; --trim-bottom-left: 0%; --trim-bottom-right: 0%; --trim-left-bottom: 0%; --trim-left-top: 0%; --trim-right-bottom: 0%; --trim-right-top: 0%; --trim-top-left: 0%; --trim-top-right: 0%;  }
+    #tinytable_xd6ne117ymwbgvhyv0bk td.tinytable_css_mxdsica53ybuazhc1fp5, #tinytable_xd6ne117ymwbgvhyv0bk th.tinytable_css_mxdsica53ybuazhc1fp5 {  position: relative; --border-bottom: 1; --border-left: 0; --border-right: 0; --border-top: 1; --line-color-bottom: var(--tt-line-color); --line-color-left: var(--tt-line-color); --line-color-right: var(--tt-line-color); --line-color-top: var(--tt-line-color); --line-width-bottom: 0.05em; --line-width-left: 0.1em; --line-width-right: 0.1em; --line-width-top: 0.08em; --line-type-bottom: solid; --line-type-left: solid; --line-type-right: solid; --line-type-top: solid; --trim-bottom-left: 0%; --trim-bottom-right: 0%; --trim-left-bottom: 0%; --trim-left-top: 0%; --trim-right-bottom: 0%; --trim-right-top: 0%; --trim-top-left: 0%; --trim-top-right: 0%;  }
     </style>
     <div class="container">
-      <table class="table table-borderless" id="tinytable_9ne3z7z3apab2x7ppoiv" style="width: auto; margin-left: auto; margin-right: auto;" data-quarto-disable-processing="true">
-        <thead>
+      <table class="tinytable" id="tinytable_xd6ne117ymwbgvhyv0bk" style="width: auto; margin-left: auto; margin-right: auto;" data-quarto-disable-processing="true">
         
+        <thead>
               <tr>
-                <th scope="col">variable</th>
-                <th scope="col">mean</th>
-                <th scope="col">sd</th>
-                <th scope="col">q2.5</th>
-                <th scope="col">q97.5</th>
+                <th scope="col" data-row="0" data-col="1">variable</th>
+                <th scope="col" data-row="0" data-col="2">mean</th>
+                <th scope="col" data-row="0" data-col="3">sd</th>
+                <th scope="col" data-row="0" data-col="4">q2.5</th>
+                <th scope="col" data-row="0" data-col="5">q97.5</th>
               </tr>
         </thead>
         
         <tbody>
                 <tr>
-                  <td>a</td>
-                  <td>0.19</td>
-                  <td>0.04</td>
-                  <td>0.12</td>
-                  <td>0.26</td>
+                  <td data-row="1" data-col="1">a</td>
+                  <td data-row="1" data-col="2">0.19</td>
+                  <td data-row="1" data-col="3">0.04</td>
+                  <td data-row="1" data-col="4">0.12</td>
+                  <td data-row="1" data-col="5">0.26</td>
                 </tr>
                 <tr>
-                  <td>b</td>
-                  <td>0.15</td>
-                  <td>0.03</td>
-                  <td>0.09</td>
-                  <td>0.21</td>
+                  <td data-row="2" data-col="1">b</td>
+                  <td data-row="2" data-col="2">0.15</td>
+                  <td data-row="2" data-col="3">0.03</td>
+                  <td data-row="2" data-col="4">0.09</td>
+                  <td data-row="2" data-col="5">0.21</td>
                 </tr>
                 <tr>
-                  <td>cp</td>
-                  <td>0.10</td>
-                  <td>0.02</td>
-                  <td>0.06</td>
-                  <td>0.15</td>
+                  <td data-row="3" data-col="1">cp</td>
+                  <td data-row="3" data-col="2">0.10</td>
+                  <td data-row="3" data-col="3">0.02</td>
+                  <td data-row="3" data-col="4">0.06</td>
+                  <td data-row="3" data-col="5">0.15</td>
                 </tr>
                 <tr>
-                  <td>covab</td>
-                  <td>0.03</td>
-                  <td>0.01</td>
-                  <td>0.01</td>
-                  <td>0.05</td>
+                  <td data-row="4" data-col="1">covab</td>
+                  <td data-row="4" data-col="2">0.03</td>
+                  <td data-row="4" data-col="3">0.01</td>
+                  <td data-row="4" data-col="4">0.01</td>
+                  <td data-row="4" data-col="5">0.05</td>
                 </tr>
                 <tr>
-                  <td>me</td>
-                  <td>0.06</td>
-                  <td>0.01</td>
-                  <td>0.03</td>
-                  <td>0.09</td>
+                  <td data-row="5" data-col="1">me</td>
+                  <td data-row="5" data-col="2">0.06</td>
+                  <td data-row="5" data-col="3">0.01</td>
+                  <td data-row="5" data-col="4">0.03</td>
+                  <td data-row="5" data-col="5">0.09</td>
                 </tr>
                 <tr>
-                  <td>c</td>
-                  <td>0.16</td>
-                  <td>0.03</td>
-                  <td>0.11</td>
-                  <td>0.21</td>
+                  <td data-row="6" data-col="1">c</td>
+                  <td data-row="6" data-col="2">0.16</td>
+                  <td data-row="6" data-col="3">0.03</td>
+                  <td data-row="6" data-col="4">0.11</td>
+                  <td data-row="6" data-col="5">0.21</td>
                 </tr>
                 <tr>
-                  <td>pme</td>
-                  <td>0.36</td>
-                  <td>0.08</td>
-                  <td>0.21</td>
-                  <td>0.53</td>
+                  <td data-row="7" data-col="1">pme</td>
+                  <td data-row="7" data-col="2">0.36</td>
+                  <td data-row="7" data-col="3">0.08</td>
+                  <td data-row="7" data-col="4">0.21</td>
+                  <td data-row="7" data-col="5">0.53</td>
                 </tr>
         </tbody>
       </table>
@@ -930,14 +538,12 @@ Table&nbsp;3: Summaries of key quantities posterior draws.
 </div>
 </div>
 <p>These parameter estimates directly reproduce the values obtained by bmlm.</p>
-</section>
-<section id="graphics" class="level3">
-<h3 class="anchored" data-anchor-id="graphics">Graphics</h3>
-<p>brms has a number of excellent built-in visualization facilities, such as drawing conditional effects with ggplot2 <span class="citation" data-cites="ggplot">(<a href="#ref-ggplot" role="doc-biblioref">Wickham 2016</a>)</span> (<a href="#fig-ce" class="quarto-xref">Figure&nbsp;1</a>).</p>
-<div class="cell" data-layout-align="center">
+<h3 id="graphics" class="anchored">Graphics</h3>
+<p>brms has a number of excellent built-in visualization facilities, such as drawing conditional effects with ggplot2 <span class="citation" data-cites="ggplot">(Wickham 2016)</span> (<a href="#fig-ce" class="quarto-xref">Figure&nbsp;1</a>).</p>
+<div class="cell">
 <details open="" class="code-fold">
 <summary>Code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>ce1 <span class="ot">&lt;-</span> <span class="fu">conditional_effects</span>(</span>
+<div class="sourceCode cell-code" id="cb8"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>ce1 <span class="ot">&lt;-</span> <span class="fu">conditional_effects</span>(</span>
 <span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>  fit,</span>
 <span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">effects =</span> <span class="st">"x"</span>,</span>
 <span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">resp =</span> <span class="st">"m"</span>,</span>
@@ -951,13 +557,13 @@ Table&nbsp;3: Summaries of key quantities posterior draws.
 <span id="cb8-12"><a href="#cb8-12" aria-hidden="true" tabindex="-1"></a>  <span class="at">robust =</span> <span class="cn">FALSE</span></span>
 <span id="cb8-13"><a href="#cb8-13" aria-hidden="true" tabindex="-1"></a>)</span>
 <span id="cb8-14"><a href="#cb8-14" aria-hidden="true" tabindex="-1"></a>ce2 <span class="ot">&lt;-</span> <span class="fu">plot</span>(ce2, <span class="at">plot =</span> <span class="cn">FALSE</span>)[[<span class="dv">1</span>]]</span>
-<span id="cb8-15"><a href="#cb8-15" aria-hidden="true" tabindex="-1"></a>ce1 <span class="sc">|</span> ce2</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb8-15"><a href="#cb8-15" aria-hidden="true" tabindex="-1"></a>ce1 <span class="sc">|</span> ce2</span></code></pre></div>
 </details>
 <div class="cell-output-display">
-<div id="fig-ce" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center">
-<figure class="quarto-float quarto-float-fig figure">
+<div id="fig-ce" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig">
 <div aria-describedby="fig-ce-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<img src="index_files/figure-html/fig-ce-1.png" class="img-fluid quarto-figure quarto-figure-center figure-img" width="672">
+<img src="index_files/figure-html/fig-ce-1.png" width="672">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-ce-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figure&nbsp;1: Conditional population-level regression of m on x (left) and y on m (right).
@@ -966,21 +572,24 @@ Figure&nbsp;1: Conditional population-level regression of m on x (left) and y on
 </div>
 </div>
 </div>
-<p>And the resulting objects and posterior samples are easily visualized with e.g.&nbsp;functions from the <code>ggdist</code> package <span class="citation" data-cites="ggdist">(<a href="#ref-ggdist" role="doc-biblioref">Kay 2024a</a>)</span> (<a href="#fig-pars" class="quarto-xref">Figure&nbsp;2</a>).</p>
-<div class="cell" data-layout-align="center">
+<p>And the resulting objects and posterior samples are easily visualized with e.g.&nbsp;functions from the <code>ggdist</code> package <span class="citation" data-cites="ggdist">(Kay 2024a)</span> (<a href="#fig-pars" class="quarto-xref">Figure&nbsp;2</a>).</p>
+<div class="cell">
 <details open="" class="code-fold">
 <summary>Code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>draws <span class="sc">|&gt;</span></span>
+<div class="sourceCode cell-code" id="cb9"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>draws <span class="sc">|&gt;</span></span>
 <span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(<span class="sc">!</span><span class="fu">starts_with</span>(<span class="st">"."</span>)) <span class="sc">|&gt;</span></span>
 <span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">pivot_longer</span>(<span class="fu">everything</span>()) <span class="sc">|&gt;</span></span>
 <span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(<span class="at">x =</span> value, <span class="at">y =</span> name)) <span class="sc">+</span></span>
-<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">stat_slabinterval</span>(<span class="at">normalize =</span> <span class="st">"xy"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">stat_slabinterval</span>(<span class="at">normalize =</span> <span class="st">"xy"</span>)</span></code></pre></div>
 </details>
+<div class="cell-output cell-output-stderr">
+<pre><code>Warning: Dropping 'draws_df' class as required metadata was removed.</code></pre>
+</div>
 <div class="cell-output-display">
-<div id="fig-pars" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center">
-<figure class="quarto-float quarto-float-fig figure">
+<div id="fig-pars" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig">
 <div aria-describedby="fig-pars-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<img src="index_files/figure-html/fig-pars-1.png" class="img-fluid quarto-figure quarto-figure-center figure-img" width="672">
+<img src="index_files/figure-html/fig-pars-1.png" width="672">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-pars-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figure&nbsp;2: Approximate posterior distributions of key mediation parameters.
@@ -989,38 +598,23 @@ Figure&nbsp;2: Approximate posterior distributions of key mediation parameters.
 </div>
 </div>
 </div>
-</section>
-</section>
-<section id="conclusion" class="level2">
-<h2 class="anchored" data-anchor-id="conclusion">Conclusion</h2>
-<p>If you are going to fit the model described in <span class="citation" data-cites="vuorreWithinsubjectMediationAnalysis2017">(<a href="#ref-vuorreWithinsubjectMediationAnalysis2017" role="doc-biblioref">Vuorre and Bolger 2017</a>)</span>, I recommend using the brms R package <span class="citation" data-cites="burkner_brms:_2017">(<a href="#ref-burkner_brms:_2017" role="doc-biblioref">Bürkner 2017a</a>)</span> because of its flexibility, how it clearly connects to R regression syntax, and its estimation efficiency.</p>
-</section>
-
-<section id="feedback-comments" class="level2">
-<h2 class="anchored" data-anchor-id="feedback-comments">Feedback &amp; comments</h2>
-<p>I’d appreciate any feedback or comments you might have. Feel free to le me know what you think either using the comments field (below) or on Bluesky:</p>
-    <bluesky-comments post="at://did:plc:ai4isl2n4j2h7qcqebj7vu2k/app.bsky.feed.post/3lo74t2bjpk2l" filter-config="{&quot;filterEmptyReplies&quot;:true,&quot;mutePatterns&quot;:[],&quot;muteUsers&quot;:[]}" profile="did:plc:ai4isl2n4j2h7qcqebj7vu2k"></bluesky-comments>
-  
-
-
-
-</section>
-
-<div id="quarto-appendix" class="default"><section id="r-environment" class="level2 appendix"><h2 class="anchored quarto-appendix-heading">R environment</h2><div class="quarto-appendix-contents">
-
-<div class="cell" data-layout-align="center">
+<h2 id="conclusion" class="anchored">Conclusion</h2>
+<p>If you are going to fit the model described in <span class="citation" data-cites="vuorreWithinsubjectMediationAnalysis2017">(Vuorre and Bolger 2017)</span>, I recommend using the brms R package <span class="citation" data-cites="burkner_brms:_2017">(Bürkner 2017a)</span> because of its flexibility, how it clearly connects to R regression syntax, and its estimation efficiency.</p>
+<h2 class="appendix anchored" id="r-environment">R environment</h2>
+<div class="cell">
 <details open="" class="code-fold">
 <summary>Code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(grateful)</span>
-<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a><span class="fu">cite_packages</span>(<span class="at">output =</span> <span class="st">"paragraph"</span>, <span class="at">pkgs =</span> <span class="st">"Session"</span>, <span class="at">out.dir =</span> <span class="fu">getwd</span>())</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="sourceCode cell-code" id="cb11"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(grateful)</span>
+<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a><span class="fu">cite_packages</span>(<span class="at">output =</span> <span class="st">"paragraph"</span>, <span class="at">pkgs =</span> <span class="st">"Session"</span>, <span class="at">out.dir =</span> <span class="fu">getwd</span>())</span></code></pre></div>
 </details>
 <div class="cell-output-display">
-<p>We used R version 4.5.0 <span class="citation" data-cites="base">(<a href="#ref-base" role="doc-biblioref">R Core Team 2025</a>)</span> and the following R packages: bmlm v. 1.3.15 <span class="citation" data-cites="bmlm2018 bmlm2023">(<a href="#ref-bmlm2018" role="doc-biblioref">Vuorre and Bolger 2018</a>; <a href="#ref-bmlm2023" role="doc-biblioref">Vuorre 2023</a>)</span>, brms v. 2.22.0 <span class="citation" data-cites="brms2017 brms2018 brms2021">(<a href="#ref-brms2017" role="doc-biblioref">Bürkner 2017b</a>, <a href="#ref-brms2018" role="doc-biblioref">2018</a>, <a href="#ref-brms2021" role="doc-biblioref">2021</a>)</span>, distributional v. 0.5.0 <span class="citation" data-cites="distributional">(<a href="#ref-distributional" role="doc-biblioref">O’Hara-Wild et al. 2024</a>)</span>, ggdist v. 3.3.2 <span class="citation" data-cites="ggdist2024a ggdist2024b">(<a href="#ref-ggdist2024a" role="doc-biblioref">Kay 2024c</a>, <a href="#ref-ggdist2024b" role="doc-biblioref">2024b</a>)</span>, ggnewscale v. 0.5.1 <span class="citation" data-cites="ggnewscale">(<a href="#ref-ggnewscale" role="doc-biblioref">Campitelli 2025</a>)</span>, knitr v. 1.50 <span class="citation" data-cites="knitr2014 knitr2015 knitr2025">(<a href="#ref-knitr2014" role="doc-biblioref">Xie 2014</a>, <a href="#ref-knitr2015" role="doc-biblioref">2015</a>, <a href="#ref-knitr2025" role="doc-biblioref">2025</a>)</span>, latex2exp v. 0.9.6 <span class="citation" data-cites="latex2exp">(<a href="#ref-latex2exp" role="doc-biblioref">Meschiari 2022</a>)</span>, patchwork v. 1.3.0 <span class="citation" data-cites="patchwork">(<a href="#ref-patchwork" role="doc-biblioref">Pedersen 2024</a>)</span>, posterior v. 1.6.1 <span class="citation" data-cites="posterior2021b posterior2022d posterior2024c posterior2024e posterior2025a">(<a href="#ref-posterior2021b" role="doc-biblioref">Vehtari et al. 2021</a>, <a href="#ref-posterior2024e" role="doc-biblioref">2024</a>; <a href="#ref-posterior2022d" role="doc-biblioref">Lambert and Vehtari 2022</a>; <a href="#ref-posterior2024c" role="doc-biblioref">Margossian et al. 2024</a>; <a href="#ref-posterior2025a" role="doc-biblioref">Bürkner et al. 2025</a>)</span>, Rcpp v. 1.0.14 <span class="citation" data-cites="Rcpp2011 Rcpp2013 Rcpp2018 Rcpp2025">(<a href="#ref-Rcpp2011" role="doc-biblioref">Eddelbuettel and François 2011</a>; <a href="#ref-Rcpp2013" role="doc-biblioref">Eddelbuettel 2013</a>; <a href="#ref-Rcpp2018" role="doc-biblioref">Eddelbuettel and Balamuta 2018</a>; <a href="#ref-Rcpp2025" role="doc-biblioref">Eddelbuettel et al. 2025</a>)</span>, scales v. 1.3.0 <span class="citation" data-cites="scales">(<a href="#ref-scales" role="doc-biblioref">Wickham et al. 2023</a>)</span>, tidybayes v. 3.0.7 <span class="citation" data-cites="tidybayes">(<a href="#ref-tidybayes" role="doc-biblioref">Kay 2024d</a>)</span>, tidyverse v. 2.0.0 <span class="citation" data-cites="tidyverse">(<a href="#ref-tidyverse" role="doc-biblioref">Wickham et al. 2019</a>)</span>, tinytable v. 0.8.0 <span class="citation" data-cites="tinytable">(<a href="#ref-tinytable" role="doc-biblioref">Arel-Bundock 2025</a>)</span>.</p>
+<p>We used R v. 4.6.1 <span class="citation" data-cites="base">(R Core Team 2026)</span> and the following R packages: bmlm v. 1.3.15 <span class="citation" data-cites="bmlm2018 bmlm2023">(Vuorre and Bolger 2018; Vuorre 2023)</span>, brms v. 2.23.0 <span class="citation" data-cites="brms2017 brms2018 brms2021">(Bürkner 2017b, 2018, 2021)</span>, distributional v. 0.9.0 <span class="citation" data-cites="distributional">(O’Hara-Wild et al. 2026)</span>, ggdist v. 3.3.3 <span class="citation" data-cites="ggdist2024 ggdist2025">(Kay 2024b, 2025)</span>, ggnewscale v. 0.5.2 <span class="citation" data-cites="ggnewscale">(Campitelli 2025)</span>, knitr v. 1.52 <span class="citation" data-cites="knitr2014 knitr2015 knitr2026">(Xie 2014, 2015, 2026)</span>, latex2exp v. 0.9.8 <span class="citation" data-cites="latex2exp">(Meschiari 2026)</span>, patchwork v. 1.3.2 <span class="citation" data-cites="patchwork">(Pedersen 2025)</span>, posterior v. 1.8.0 <span class="citation" data-cites="posterior2021b posterior2022d posterior2024c posterior2024e posterior2026a">(Vehtari et al. 2021, 2024; Lambert and Vehtari 2022; Margossian et al. 2024; Bürkner et al. 2026)</span>, Rcpp v. 1.1.2 <span class="citation" data-cites="Rcpp2011 Rcpp2013 Rcpp2018 Rcpp2026">(Eddelbuettel and François 2011; Eddelbuettel 2013; Eddelbuettel and Balamuta 2018; Eddelbuettel et al. 2026)</span>, scales v. 1.4.0 <span class="citation" data-cites="scales">(Wickham et al. 2025)</span>, tidybayes v. 3.0.7 <span class="citation" data-cites="tidybayes">(Kay 2024c)</span>, tidyverse v. 2.0.0 <span class="citation" data-cites="tidyverse">(Wickham et al. 2019)</span>, tinytable v. 0.19.0 <span class="citation" data-cites="tinytable">(Arel-Bundock 2026)</span>.</p>
 </div>
 </div>
-</div></section><section class="quarto-appendix-contents" role="doc-bibliography" id="quarto-bibliography"><h2 class="anchored quarto-appendix-heading">References</h2><div id="refs" class="references csl-bib-body hanging-indent" role="list">
+
+<div id="refs" class="references csl-bib-body hanging-indent" role="list">
 <div id="ref-tinytable" class="csl-entry" role="listitem">
-Arel-Bundock, Vincent. 2025. <em><span class="nocase">tinytable</span>: Simple and Configurable Tables in <span>“<span>HTML</span>,”</span> <span>“<span>LaTeX</span>,”</span> <span>“<span>Markdown</span>,”</span> <span>“<span>Word</span>,”</span> <span>“<span>PNG</span>,”</span> <span>“<span>PDF</span>,”</span> and <span>“<span>Typst</span>”</span> Formats</em>. <a href="https://doi.org/10.32614/CRAN.package.tinytable">https://doi.org/10.32614/CRAN.package.tinytable</a>.
+Arel-Bundock, Vincent. 2026. <em><span class="nocase">tinytable</span>: Simple and Configurable Tables in <span>“<span>HTML</span>,”</span> <span>“<span>LaTeX</span>,”</span> <span>“<span>Markdown</span>,”</span> <span>“<span>Word</span>,”</span> <span>“<span>PNG</span>,”</span> <span>“<span>PDF</span>,”</span> and <span>“<span>Typst</span>”</span> Formats</em>. <a href="https://doi.org/10.32614/CRAN.package.tinytable">https://doi.org/10.32614/CRAN.package.tinytable</a>.
 </div>
 <div id="ref-bolgerIntensiveLongitudinalMethods2013" class="csl-entry" role="listitem">
 Bolger, Niall, and Jean-Philippe Laurenceau. 2013. <em>Intensive <span>Longitudinal Methods</span>: <span>An Introduction</span> to <span>Diary</span> and <span>Experience Sampling Research</span></em>. Guilford Press. <a href="http://www.intensivelongitudinal.com/">http://www.intensivelongitudinal.com/</a>.
@@ -1037,8 +631,8 @@ Bürkner, Paul-Christian. 2018. <span>“Advanced <span>Bayesian</span> Multilev
 <div id="ref-brms2021" class="csl-entry" role="listitem">
 Bürkner, Paul-Christian. 2021. <span>“Bayesian Item Response Modeling in <span>R</span> with <span class="nocase">brms</span> and <span>Stan</span>.”</span> <em>Journal of Statistical Software</em> 100 (5): 1–54. <a href="https://doi.org/10.18637/jss.v100.i05">https://doi.org/10.18637/jss.v100.i05</a>.
 </div>
-<div id="ref-posterior2025a" class="csl-entry" role="listitem">
-Bürkner, Paul-Christian, Jonah Gabry, Matthew Kay, and Aki Vehtari. 2025. <em><span class="nocase">posterior</span>: Tools for Working with Posterior Distributions</em>. <a href="https://mc-stan.org/posterior/">https://mc-stan.org/posterior/</a>.
+<div id="ref-posterior2026a" class="csl-entry" role="listitem">
+Bürkner, Paul-Christian, Jonah Gabry, Matthew Kay, and Aki Vehtari. 2026. <em><span class="nocase">posterior</span>: Tools for Working with Posterior Distributions</em>. <a href="https://mc-stan.org/posterior/">https://mc-stan.org/posterior/</a>.
 </div>
 <div id="ref-ggnewscale" class="csl-entry" role="listitem">
 Campitelli, Elio. 2025. <em><span class="nocase">ggnewscale</span>: Multiple Fill and Colour Scales in <span>“<span class="nocase">ggplot2</span>”</span></em>. <a href="https://doi.org/10.32614/CRAN.package.ggnewscale">https://doi.org/10.32614/CRAN.package.ggnewscale</a>.
@@ -1049,8 +643,8 @@ Eddelbuettel, Dirk. 2013. <em>Seamless <span>R</span> and <span>C++</span> Integ
 <div id="ref-Rcpp2018" class="csl-entry" role="listitem">
 Eddelbuettel, Dirk, and James Joseph Balamuta. 2018. <span>“<span class="nocase">Extending <span>R</span> with <span>C++</span>: A Brief Introduction to <span>Rcpp</span></span>.”</span> <em>The American Statistician</em> 72 (1): 28–36. <a href="https://doi.org/10.1080/00031305.2017.1375990">https://doi.org/10.1080/00031305.2017.1375990</a>.
 </div>
-<div id="ref-Rcpp2025" class="csl-entry" role="listitem">
-Eddelbuettel, Dirk, Romain Francois, JJ Allaire, et al. 2025. <em><span>Rcpp</span>: Seamless r and c++ Integration</em>. <a href="https://doi.org/10.32614/CRAN.package.Rcpp">https://doi.org/10.32614/CRAN.package.Rcpp</a>.
+<div id="ref-Rcpp2026" class="csl-entry" role="listitem">
+Eddelbuettel, Dirk, Romain Francois, JJ Allaire, et al. 2026. <em><span>Rcpp</span>: Seamless r and c++ Integration</em>. <a href="https://doi.org/10.32614/CRAN.package.Rcpp">https://doi.org/10.32614/CRAN.package.Rcpp</a>.
 </div>
 <div id="ref-Rcpp2011" class="csl-entry" role="listitem">
 Eddelbuettel, Dirk, and Romain François. 2011. <span>“<span>Rcpp</span>: Seamless <span>R</span> and <span>C++</span> Integration.”</span> <em>Journal of Statistical Software</em> 40 (8): 1–18. <a href="https://doi.org/10.18637/jss.v040.i08">https://doi.org/10.18637/jss.v040.i08</a>.
@@ -1061,14 +655,14 @@ Green, Donald P., Shang E. Ha, and John G. Bullock. 2010. <span>“Enough <span>
 <div id="ref-ggdist" class="csl-entry" role="listitem">
 Kay, Matthew. 2024a. <em><span class="nocase">ggdist</span>: Visualizations of Distributions and Uncertainty</em>. <a href="https://doi.org/10.5281/zenodo.3879620">https://doi.org/10.5281/zenodo.3879620</a>.
 </div>
-<div id="ref-ggdist2024b" class="csl-entry" role="listitem">
-Kay, Matthew. 2024b. <em><span class="nocase">ggdist</span>: Visualizations of Distributions and Uncertainty</em>. <a href="https://doi.org/10.5281/zenodo.3879620">https://doi.org/10.5281/zenodo.3879620</a>.
-</div>
-<div id="ref-ggdist2024a" class="csl-entry" role="listitem">
-Kay, Matthew. 2024c. <span>“<span class="nocase">ggdist</span>: Visualizations of Distributions and Uncertainty in the Grammar of Graphics.”</span> <em>IEEE Transactions on Visualization and Computer Graphics</em> 30 (1): 414–24. <a href="https://doi.org/10.1109/TVCG.2023.3327195">https://doi.org/10.1109/TVCG.2023.3327195</a>.
+<div id="ref-ggdist2024" class="csl-entry" role="listitem">
+Kay, Matthew. 2024b. <span>“<span class="nocase">ggdist</span>: Visualizations of Distributions and Uncertainty in the Grammar of Graphics.”</span> <em>IEEE Transactions on Visualization and Computer Graphics</em> 30 (1): 414–24. <a href="https://doi.org/10.1109/TVCG.2023.3327195">https://doi.org/10.1109/TVCG.2023.3327195</a>.
 </div>
 <div id="ref-tidybayes" class="csl-entry" role="listitem">
-Kay, Matthew. 2024d. <em><span class="nocase">tidybayes</span>: Tidy Data and Geoms for <span>Bayesian</span> Models</em>. <a href="https://doi.org/10.5281/zenodo.1308151">https://doi.org/10.5281/zenodo.1308151</a>.
+Kay, Matthew. 2024c. <em><span class="nocase">tidybayes</span>: Tidy Data and Geoms for <span>Bayesian</span> Models</em>. <a href="https://doi.org/10.5281/zenodo.1308151">https://doi.org/10.5281/zenodo.1308151</a>.
+</div>
+<div id="ref-ggdist2025" class="csl-entry" role="listitem">
+Kay, Matthew. 2025. <em><span class="nocase">ggdist</span>: Visualizations of Distributions and Uncertainty</em>. <a href="https://doi.org/10.5281/zenodo.3879620">https://doi.org/10.5281/zenodo.3879620</a>.
 </div>
 <div id="ref-posterior2022d" class="csl-entry" role="listitem">
 Lambert, Ben, and Aki Vehtari. 2022. <span>“<span>Rstar</span>: A Robust MCMC Convergence Diagnostic with Uncertainty Using Decision Tree Classifiers.”</span> <em>Bayesian Analysis</em> 17 (2): 353–79. <a href="https://doi.org/10.1214/20-BA1252">https://doi.org/10.1214/20-BA1252</a>.
@@ -1077,16 +671,16 @@ Lambert, Ben, and Aki Vehtari. 2022. <span>“<span>Rstar</span>: A Robust MCMC 
 Margossian, Charles C., Matthew D. Hoffman, Pavel Sountsov, Lionel Riou-Durand, Aki Vehtari, and Andrew Gelman. 2024. <span>“Nested Rhat: Assessing the Convergence of Markov Chain Monte Carlo When Running Many Short Chains.”</span> <em>Bayesian Analysis</em>, ahead of print. <a href="https://doi.org/10.1214/24-BA1453">https://doi.org/10.1214/24-BA1453</a>.
 </div>
 <div id="ref-latex2exp" class="csl-entry" role="listitem">
-Meschiari, Stefano. 2022. <em>Latex2exp: Use LaTeX Expressions in Plots</em>. <a href="https://doi.org/10.32614/CRAN.package.latex2exp">https://doi.org/10.32614/CRAN.package.latex2exp</a>.
+Meschiari, Stefano. 2026. <em>Latex2exp: Use LaTeX Expressions in Plots</em>. <a href="https://doi.org/10.32614/CRAN.package.latex2exp">https://doi.org/10.32614/CRAN.package.latex2exp</a>.
 </div>
 <div id="ref-distributional" class="csl-entry" role="listitem">
-O’Hara-Wild, Mitchell, Matthew Kay, Alex Hayes, and Rob Hyndman. 2024. <em><span class="nocase">distributional</span>: Vectorised Probability Distributions</em>. <a href="https://doi.org/10.32614/CRAN.package.distributional">https://doi.org/10.32614/CRAN.package.distributional</a>.
+O’Hara-Wild, Mitchell, Matthew Kay, Alex Hayes, and Rob Hyndman. 2026. <em><span class="nocase">distributional</span>: Vectorised Probability Distributions</em>. <a href="https://doi.org/10.32614/CRAN.package.distributional">https://doi.org/10.32614/CRAN.package.distributional</a>.
 </div>
 <div id="ref-patchwork" class="csl-entry" role="listitem">
-Pedersen, Thomas Lin. 2024. <em><span class="nocase">patchwork</span>: The Composer of Plots</em>. <a href="https://doi.org/10.32614/CRAN.package.patchwork">https://doi.org/10.32614/CRAN.package.patchwork</a>.
+Pedersen, Thomas Lin. 2025. <em><span class="nocase">patchwork</span>: The Composer of Plots</em>. <a href="https://doi.org/10.32614/CRAN.package.patchwork">https://doi.org/10.32614/CRAN.package.patchwork</a>.
 </div>
 <div id="ref-base" class="csl-entry" role="listitem">
-R Core Team. 2025. <em><span>R</span>: A Language and Environment for Statistical Computing</em>. R Foundation for Statistical Computing. <a href="https://www.R-project.org/">https://www.R-project.org/</a>.
+R Core Team. 2026. <em><span>R</span>: A Language and Environment for Statistical Computing</em>. R Foundation for Statistical Computing. <a href="https://doi.org/10.32614/R.manuals">https://doi.org/10.32614/R.manuals</a>.
 </div>
 <div id="ref-rohrerThatsLotProcess2022" class="csl-entry" role="listitem">
 Rohrer, Julia M., Paul Hünermund, Ruben C. Arslan, and Malte Elson. 2022. <span>“That’s a <span>Lot</span> to <span>Process</span>! <span>Pitfalls</span> of <span>Popular Path Models</span>.”</span> <em>Advances in Methods and Practices in Psychological Science</em> 5 (2): 25152459221095827. <a href="https://doi.org/10.1177/25152459221095827">https://doi.org/10.1177/25152459221095827</a>.
@@ -1119,7 +713,7 @@ Wickham, Hadley. 2016. <em>Ggplot2: Elegant Graphics for Data Analysis</em>. Spr
 Wickham, Hadley, Mara Averick, Jennifer Bryan, et al. 2019. <span>“Welcome to the <span class="nocase">tidyverse</span>.”</span> <em>Journal of Open Source Software</em> 4 (43): 1686. <a href="https://doi.org/10.21105/joss.01686">https://doi.org/10.21105/joss.01686</a>.
 </div>
 <div id="ref-scales" class="csl-entry" role="listitem">
-Wickham, Hadley, Thomas Lin Pedersen, and Dana Seidel. 2023. <em><span class="nocase">scales</span>: Scale Functions for Visualization</em>. <a href="https://doi.org/10.32614/CRAN.package.scales">https://doi.org/10.32614/CRAN.package.scales</a>.
+Wickham, Hadley, Thomas Lin Pedersen, and Dana Seidel. 2025. <em><span class="nocase">scales</span>: Scale Functions for Visualization</em>. <a href="https://doi.org/10.32614/CRAN.package.scales">https://doi.org/10.32614/CRAN.package.scales</a>.
 </div>
 <div id="ref-knitr2014" class="csl-entry" role="listitem">
 Xie, Yihui. 2014. <span>“<span class="nocase">knitr</span>: A Comprehensive Tool for Reproducible Research in <span>R</span>.”</span> In <em>Implementing Reproducible Computational Research</em>, edited by Victoria Stodden, Friedrich Leisch, and Roger D. Peng. Chapman; Hall/CRC.
@@ -1127,22 +721,11 @@ Xie, Yihui. 2014. <span>“<span class="nocase">knitr</span>: A Comprehensive To
 <div id="ref-knitr2015" class="csl-entry" role="listitem">
 Xie, Yihui. 2015. <em>Dynamic Documents with <span>R</span> and Knitr</em>. 2nd ed. Chapman; Hall/CRC. <a href="https://yihui.org/knitr/">https://yihui.org/knitr/</a>.
 </div>
-<div id="ref-knitr2025" class="csl-entry" role="listitem">
-Xie, Yihui. 2025. <em><span class="nocase">knitr</span>: A General-Purpose Package for Dynamic Report Generation in <span>R</span></em>. <a href="https://yihui.org/knitr/">https://yihui.org/knitr/</a>.
+<div id="ref-knitr2026" class="csl-entry" role="listitem">
+Xie, Yihui. 2026. <em><span class="nocase">knitr</span>: A General-Purpose Package for Dynamic Report Generation in <span>R</span></em>. <a href="https://yihui.org/knitr/">https://yihui.org/knitr/</a>.
 </div>
-</div></section><section class="quarto-appendix-contents" id="quarto-reuse"><h2 class="anchored quarto-appendix-heading">Reuse</h2><div class="quarto-appendix-contents"><div><a rel="license" href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></div></div></section><section class="quarto-appendix-contents" id="quarto-citation"><h2 class="anchored quarto-appendix-heading">Citation</h2><div><div class="quarto-appendix-secondary-label">BibTeX citation:</div><div class="code-copy-outer-scaffold"><pre class="sourceCode quarto-appendix-bibtex code-with-copy"><code class="sourceCode bibtex">@online{vuorre2025,
-  author = {Vuorre, Matti},
-  title = {Bayesian Multilevel Mediation with Brms},
-  date = {2025-05-02},
-  url = {https://vuorre.com/posts/bmlm-multilevel-mediation/},
-  langid = {en},
-  abstract = {This post shows how to fit a three-variable multilevel
-    mediation model with brms.}
-}
-</code></pre><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div><div class="quarto-appendix-secondary-label">For attribution, please cite this work as:</div><div id="ref-vuorre2025" class="csl-entry quarto-appendix-citeas" role="listitem">
-Vuorre, Matti. 2025. <span>“Bayesian Multilevel Mediation with
-Brms.”</span> May 2. <a href="https://vuorre.com/posts/bmlm-multilevel-mediation/">https://vuorre.com/posts/bmlm-multilevel-mediation/</a>.
-</div></div></section></div></main> <!-- /main -->
+</div>
+
 <script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {
     const icon = "";
@@ -1152,119 +735,6 @@ Brms.”</span> May 2. <a href="https://vuorre.com/posts/bmlm-multilevel-mediati
       icon: icon
     };
     anchorJS.add('.anchored');
-    const isCodeAnnotation = (el) => {
-      for (const clz of el.classList) {
-        if (clz.startsWith('code-annotation-')) {                     
-          return true;
-        }
-      }
-      return false;
-    }
-    const onCopySuccess = function(e) {
-      // button target
-      const button = e.trigger;
-      // don't keep focus
-      button.blur();
-      // flash "checked"
-      button.classList.add('code-copy-button-checked');
-      var currentTitle = button.getAttribute("title");
-      button.setAttribute("title", "Copied!");
-      let tooltip;
-      if (window.bootstrap) {
-        button.setAttribute("data-bs-toggle", "tooltip");
-        button.setAttribute("data-bs-placement", "left");
-        button.setAttribute("data-bs-title", "Copied!");
-        tooltip = new bootstrap.Tooltip(button, 
-          { trigger: "manual", 
-            customClass: "code-copy-button-tooltip",
-            offset: [0, -8]});
-        tooltip.show();    
-      }
-      setTimeout(function() {
-        if (tooltip) {
-          tooltip.hide();
-          button.removeAttribute("data-bs-title");
-          button.removeAttribute("data-bs-toggle");
-          button.removeAttribute("data-bs-placement");
-        }
-        button.setAttribute("title", currentTitle);
-        button.classList.remove('code-copy-button-checked');
-      }, 1000);
-      // clear code selection
-      e.clearSelection();
-    }
-    const getTextToCopy = function(trigger) {
-      const outerScaffold = trigger.parentElement.cloneNode(true);
-      const codeEl = outerScaffold.querySelector('code');
-      for (const childEl of codeEl.children) {
-        if (isCodeAnnotation(childEl)) {
-          childEl.remove();
-        }
-      }
-      return codeEl.innerText;
-    }
-    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
-      text: getTextToCopy
-    });
-    clipboard.on('success', onCopySuccess);
-    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
-      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
-        text: getTextToCopy,
-        container: window.document.getElementById('quarto-embedded-source-code-modal')
-      });
-      clipboardModal.on('success', onCopySuccess);
-    }
-    const viewSource = window.document.getElementById('quarto-view-source') ||
-                       window.document.getElementById('quarto-code-tools-source');
-    if (viewSource) {
-      const sourceUrl = viewSource.getAttribute("data-quarto-source-url");
-      viewSource.addEventListener("click", function(e) {
-        if (sourceUrl) {
-          // rstudio viewer pane
-          if (/\bcapabilities=\b/.test(window.location)) {
-            window.open(sourceUrl);
-          } else {
-            window.location.href = sourceUrl;
-          }
-        } else {
-          const modal = new bootstrap.Modal(document.getElementById('quarto-embedded-source-code-modal'));
-          modal.show();
-        }
-        return false;
-      });
-    }
-    function toggleCodeHandler(show) {
-      return function(e) {
-        const cellDetails = window.document.querySelectorAll(".cell details.code-fold");
-        for (let i=0; i<cellDetails.length; i++) {
-          const details = cellDetails[i];
-          if (show) {
-            details.open = true;
-          } else {
-            details.removeAttribute("open");
-          }
-        }
-        const cellCodeDivs = window.document.querySelectorAll(".cell div.sourceCode.cell-code");
-        const fromCls = show ? "hidden" : "unhidden";
-        const toCls = show ? "unhidden" : "hidden";
-        for (let i=0; i<cellCodeDivs.length; i++) {
-          const codeDiv = cellCodeDivs[i];
-          if (codeDiv.classList.contains(fromCls)) {
-            codeDiv.classList.remove(fromCls);
-            codeDiv.classList.add(toCls);
-          } 
-        }
-        return false;
-      }
-    }
-    const hideAllCode = window.document.getElementById("quarto-hide-all-code");
-    if (hideAllCode) {
-      hideAllCode.addEventListener("click", toggleCodeHandler(false));
-    }
-    const showAllCode = window.document.getElementById("quarto-show-all-code");
-    if (showAllCode) {
-      showAllCode.addEventListener("click", toggleCodeHandler(true));
-    }
       var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
       var mailtoRegex = new RegExp(/^mailto:/);
         var filterRegex = new RegExp("https:\/\/vuorre\.com");
@@ -1288,418 +758,9 @@ Brms.”</span> May 2. <a href="https://vuorre.com/posts/bmlm-multilevel-mediati
       }
       };
       window.quartoDecorateExternalLinks(window.document);
-    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
-    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
-    const hideOnEscAndFocusOut = {
-      name: 'hideOnEscAndFocusOut',
-      defaultValue: true,
-      fn(instance) {
-        const dismiss = () => {
-          // A show scheduled by the trigger delay would otherwise reopen it
-          instance.clearDelayTimeouts();
-          instance.hide();
-        };
-        const onKeyDown = (event) => {
-          if (event.key !== 'Escape') {
-            return;
-          }
-          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
-          // except an open reveal.js slide menu, which Esc should close too.
-          // The menu handles keys only when its keyboard option is on.
-          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
-            window.Reveal.getConfig().menu?.keyboard !== false;
-          if (!menuHandlesEsc) {
-            event.stopPropagation();
-          }
-          if (instance.popper.contains(window.document.activeElement)) {
-            // Disabled while refocusing so the focus trigger does not reopen it
-            instance.disable();
-            instance.reference.focus();
-            instance.enable();
-          }
-          dismiss();
-        };
-        const onFocusOut = (event) => {
-          const target = event.relatedTarget;
-          if (target && !instance.reference.contains(target) &&
-              !instance.popper.contains(target)) {
-            dismiss();
-          }
-        };
-        // On the trigger too: a click trigger (code-annotations: select) has no
-        // blur handling. Attached for the instance's lifetime so leaving the
-        // trigger also cancels a show still pending on the trigger delay.
-        instance.reference.addEventListener('focusout', onFocusOut);
-        return {
-          onShow() {
-            window.document.addEventListener('keydown', onKeyDown, true);
-            instance.popper.addEventListener('focusout', onFocusOut);
-          },
-          onHide() {
-            window.document.removeEventListener('keydown', onKeyDown, true);
-            instance.popper.removeEventListener('focusout', onFocusOut);
-          },
-          onDestroy() {
-            instance.reference.removeEventListener('focusout', onFocusOut);
-          },
-        };
-      },
-    };
-    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
-      const config = {
-        allowHTML: true,
-        maxWidth: 500,
-        delay: 100,
-        arrow: false,
-        appendTo: function(el) {
-            return el.parentElement;
-        },
-        interactive: true,
-        interactiveBorder: 10,
-        theme: 'quarto',
-        placement: 'bottom-start',
-        plugins: [hideOnEscAndFocusOut],
-      };
-      if (contentFn) {
-        config.content = contentFn;
-      }
-      if (onTriggerFn) {
-        config.onTrigger = onTriggerFn;
-      }
-      if (onUntriggerFn) {
-        config.onUntrigger = onUntriggerFn;
-      }
-      window.tippy(el, config); 
-    }
-    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
-    for (var i=0; i<noterefs.length; i++) {
-      const ref = noterefs[i];
-      tippyHover(ref, function() {
-        // use id or data attribute instead here
-        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
-        try { href = new URL(href).hash; } catch {}
-        const id = href.replace(/^#\/?/, "");
-        const note = window.document.getElementById(id);
-        if (note) {
-          return note.innerHTML;
-        } else {
-          return "";
-        }
-      });
-    }
-    const xrefs = window.document.querySelectorAll('a.quarto-xref');
-    const processXRef = (id, note) => {
-      // Strip column container classes
-      const stripColumnClz = (el) => {
-        el.classList.remove("page-full", "page-columns");
-        if (el.children) {
-          for (const child of el.children) {
-            stripColumnClz(child);
-          }
-        }
-      }
-      stripColumnClz(note)
-      if (id === null || id.startsWith('sec-')) {
-        // Special case sections, only their first couple elements
-        const container = document.createElement("div");
-        if (note.children && note.children.length > 2) {
-          container.appendChild(note.children[0].cloneNode(true));
-          for (let i = 1; i < note.children.length; i++) {
-            const child = note.children[i];
-            if (child.tagName === "P" && child.innerText === "") {
-              continue;
-            } else {
-              container.appendChild(child.cloneNode(true));
-              break;
-            }
-          }
-          if (window.Quarto?.typesetMath) {
-            window.Quarto.typesetMath(container);
-          }
-          return container.innerHTML
-        } else {
-          if (window.Quarto?.typesetMath) {
-            window.Quarto.typesetMath(note);
-          }
-          return note.innerHTML;
-        }
-      } else {
-        // Remove any anchor links if they are present
-        const anchorLink = note.querySelector('a.anchorjs-link');
-        if (anchorLink) {
-          anchorLink.remove();
-        }
-        if (window.Quarto?.typesetMath) {
-          window.Quarto.typesetMath(note);
-        }
-        if (note.classList.contains("callout")) {
-          return note.outerHTML;
-        } else {
-          return note.innerHTML;
-        }
-      }
-    }
-    for (var i=0; i<xrefs.length; i++) {
-      const xref = xrefs[i];
-      tippyHover(xref, undefined, function(instance) {
-        instance.disable();
-        let url = xref.getAttribute('href');
-        let hash = undefined; 
-        if (url.startsWith('#')) {
-          hash = url;
-        } else {
-          try { hash = new URL(url).hash; } catch {}
-        }
-        if (hash) {
-          const id = hash.replace(/^#\/?/, "");
-          const note = window.document.getElementById(id);
-          if (note !== null) {
-            try {
-              const html = processXRef(id, note.cloneNode(true));
-              instance.setContent(html);
-            } finally {
-              instance.enable();
-              instance.show();
-            }
-          } else {
-            // See if we can fetch this
-            fetch(url.split('#')[0])
-            .then(res => res.text())
-            .then(html => {
-              const parser = new DOMParser();
-              const htmlDoc = parser.parseFromString(html, "text/html");
-              const note = htmlDoc.getElementById(id);
-              if (note !== null) {
-                const html = processXRef(id, note);
-                instance.setContent(html);
-              } 
-            }).finally(() => {
-              instance.enable();
-              instance.show();
-            });
-          }
-        } else {
-          // See if we can fetch a full url (with no hash to target)
-          // This is a special case and we should probably do some content thinning / targeting
-          fetch(url)
-          .then(res => res.text())
-          .then(html => {
-            const parser = new DOMParser();
-            const htmlDoc = parser.parseFromString(html, "text/html");
-            const note = htmlDoc.querySelector('main.content');
-            if (note !== null) {
-              // This should only happen for chapter cross references
-              // (since there is no id in the URL)
-              // remove the first header
-              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
-                note.children[0].remove();
-              }
-              const html = processXRef(null, note);
-              instance.setContent(html);
-            } 
-          }).finally(() => {
-            instance.enable();
-            instance.show();
-          });
-        }
-      }, function(instance) {
-      });
-    }
-        let selectedAnnoteEl;
-        const selectorForAnnotation = ( cell, annotation) => {
-          let cellAttr = 'data-code-cell="' + cell + '"';
-          let lineAttr = 'data-code-annotation="' +  annotation + '"';
-          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
-          return selector;
-        }
-        const selectCodeLines = (annoteEl) => {
-          const doc = window.document;
-          const targetCell = annoteEl.getAttribute("data-target-cell");
-          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
-          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
-          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
-          const lineIds = lines.map((line) => {
-            return targetCell + "-" + line;
-          })
-          // Each band is positioned against its own containing block, which is
-          // not the offsetParent of the lines, so place it from client rects.
-          const placeBand = (band, firstEl, lastEl, codeBlock) => {
-            const container = band.offsetParent;
-            if (container === null) {
-              return;
-            }
-            const containerRect = container.getBoundingClientRect();
-            // Reveal.js scales slides with a transform, so convert client
-            // pixels back to the CSS pixels of the container.
-            const scale = containerRect.height / container.offsetHeight || 1;
-            const firstRect = firstEl.getBoundingClientRect();
-            const lastRect = lastEl.getBoundingClientRect();
-            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
-            const height = (lastRect.bottom - firstRect.top) / scale;
-            band.style.top = top - 2 + "px";
-            band.style.height = height + 4 + "px";
-            if (codeBlock) {
-              // Without the copy button wrapper, the containing block is wider
-              // than the code block, so span the code block explicitly.
-              const blockRect = codeBlock.getBoundingClientRect();
-              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
-              band.style.width = blockRect.width / scale + "px";
-            }
-          };
-          if (lineIds.length > 0) {
-            const el = window.document.getElementById(lineIds[0]);
-            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
-            const parent = el.parentElement.parentElement;
-            // cook up a div (if necessary) and position it
-            let div = window.document.getElementById("code-annotation-line-highlight");
-            if (div === null) {
-              div = window.document.createElement("div");
-              div.setAttribute("id", "code-annotation-line-highlight");
-              div.style.position = 'absolute';
-              parent.appendChild(div);
-            }
-            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
-            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
-            if (gutterDiv === null) {
-              gutterDiv = window.document.createElement("div");
-              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
-              gutterDiv.style.position = 'absolute';
-              const codeCell = window.document.getElementById(targetCell);
-              const gutter = codeCell.querySelector('.code-annotation-gutter');
-              gutter.appendChild(gutterDiv);
-            }
-            placeBand(gutterDiv, el, lastEl);
-            selectedAnnoteEl = annoteEl;
-          }
-        };
-        const unselectCodeLines = () => {
-          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
-          elementsIds.forEach((elId) => {
-            const div = window.document.getElementById(elId);
-            if (div) {
-              div.remove();
-            }
-          });
-          selectedAnnoteEl = undefined;
-        };
-          // Handle positioning of the toggle
-      window.addEventListener(
-        "resize",
-        throttle(() => {
-          elRect = undefined;
-          if (selectedAnnoteEl) {
-            selectCodeLines(selectedAnnoteEl);
-          }
-        }, 10)
-      );
-      function throttle(fn, ms) {
-      let throttle = false;
-      let timer;
-        return (...args) => {
-          if(!throttle) { // first call gets through
-              fn.apply(this, args);
-              throttle = true;
-          } else { // all the others get throttled
-              if(timer) clearTimeout(timer); // cancel #2
-              timer = setTimeout(() => {
-                fn.apply(this, args);
-                timer = throttle = false;
-              }, ms);
-          }
-        };
-      }
-        // Attach click handler to the DT
-        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
-        for (const annoteDlNode of annoteDls) {
-          annoteDlNode.addEventListener('click', (event) => {
-            const clickedEl = event.target;
-            if (clickedEl !== selectedAnnoteEl) {
-              unselectCodeLines();
-              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
-              if (activeEl) {
-                activeEl.classList.remove('code-annotation-active');
-              }
-              selectCodeLines(clickedEl);
-              clickedEl.classList.add('code-annotation-active');
-            } else {
-              // Unselect the line
-              unselectCodeLines();
-              clickedEl.classList.remove('code-annotation-active');
-            }
-          });
-        }
-    const findCites = (el) => {
-      const parentEl = el.parentElement;
-      if (parentEl) {
-        const cites = parentEl.dataset.cites;
-        if (cites) {
-          return {
-            el,
-            cites: cites.split(' ')
-          };
-        } else {
-          return findCites(el.parentElement)
-        }
-      } else {
-        return undefined;
-      }
-    };
-    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
-    for (var i=0; i<bibliorefs.length; i++) {
-      const ref = bibliorefs[i];
-      const citeInfo = findCites(ref);
-      if (citeInfo) {
-        tippyHover(citeInfo.el, function() {
-          var popup = window.document.createElement('div');
-          citeInfo.cites.forEach(function(cite) {
-            var citeDiv = window.document.createElement('div');
-            citeDiv.classList.add('hanging-indent');
-            citeDiv.classList.add('csl-entry');
-            var biblioDiv = window.document.getElementById('ref-' + cite);
-            if (biblioDiv) {
-              citeDiv.innerHTML = biblioDiv.innerHTML;
-            }
-            popup.appendChild(citeDiv);
-          });
-          return popup.innerHTML;
-        });
-      }
-    }
   });
   </script>
-  <script type="application/javascript">
-  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
-  </script>
-<input type="hidden" id="giscus-base-theme" value="light">
-<input type="hidden" id="giscus-alt-theme" value="light">
-<script>
-  function loadGiscus() {
-    // Function to get the theme based on body class
-    const getTheme = () => {
-      let baseTheme = document.getElementById('giscus-base-theme').value;
-      let altTheme = document.getElementById('giscus-alt-theme').value;
-      return document.body.classList.contains('quarto-dark') ? altTheme : baseTheme;
-    };
-    const script = document.createElement("script");
-    script.src = "https://giscus.app/client.js";
-    script.async = true;
-    script.dataset.repo = "mvuorre/mvuorre.github.io";
-    script.dataset.repoId = "R_kgDOHk4rRg";
-    script.dataset.category = "giscus";
-    script.dataset.categoryId = "DIC_kwDOHk4rRs4CQAdF";
-    script.dataset.mapping = "pathname";
-    script.dataset.reactionsEnabled = "1";
-    script.dataset.emitMetadata = "0";
-    script.dataset.inputPosition = "top";
-    script.dataset.theme = getTheme();
-    script.dataset.lang = "en";
-    script.crossOrigin = "anonymous";
-    // Append the script to the desired div instead of at the end of the body
-    document.getElementById("quarto-content").appendChild(script);
-  }
-  loadGiscus();
-</script>
-</div> <!-- /content -->
+</main>
 
 
 

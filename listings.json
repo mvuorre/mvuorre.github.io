@@ -3,7 +3,6 @@
     "listing": "/blog.html",
     "items": [
       "/posts/preprints-opinion/index.html",
-      "/posts/psyarxiv-network/index.html",
       "/posts/workflow/index.html",
       "/posts/pdf-direct/index.html",
       "/posts/zotero-positron-vscode/index.html",
@@ -35,11 +34,45 @@
     ]
   },
   {
-    "listing": "/reviews.html",
+    "listing": "/index.html",
+    "items": [
+      "/posts/preprints-opinion/index.html",
+      "/posts/workflow/index.html",
+      "/posts/pdf-direct/index.html",
+      "/posts/zotero-positron-vscode/index.html",
+      "/posts/bmlm-multilevel-mediation/index.html",
+      "/posts/open-peer-review/index.html",
+      "/posts/quarto-preprint-psyarxiv-zero/index.html",
+      "/posts/methods-syllabus/index.html",
+      "/posts/yet-another-data-request-email/index.html",
+      "/posts/latent-mean-centering/index.html",
+      "/posts/computer-setup-dotfiles/index.html",
+      "/posts/parallel-multiverse/index.html",
+      "/posts/raincloud-plot-alt/index.html",
+      "/posts/remote-r/index.html",
+      "/posts/hexsticker-favicon/index.html",
+      "/posts/easy-notifications-from-r/index.html",
+      "/posts/how-to-calculate-contrasts-from-a-fitted-brms-model/index.html",
+      "/posts/analyze-analog-scale-ratings-with-zero-one-inflated-beta-models/index.html",
+      "/posts/rpihkal-combine-ggplots-with-patchwork/index.html",
+      "/posts/rpihkal-stop-pasting-and-start-gluing/index.html",
+      "/posts/sdt-regression/index.html",
+      "/posts/bayes-factors-with-brms/index.html",
+      "/posts/within-subject-scatter/index.html",
+      "/posts/how-to-compare-two-groups-with-robust-bayesian-estimation-using-r-stan-and-brms/index.html",
+      "/posts/order-ggplot-panel-plots/index.html",
+      "/posts/bayesian-meta-analysis/index.html",
+      "/posts/github-waffle-plot/index.html",
+      "/posts/ggplot-plots-subplots/index.html",
+      "/posts/multilevel-predictions/index.html"
+    ]
+  },
+  {
+    "listing": "/works.html",
     "items": []
   },
   {
-    "listing": "/publications.html",
+    "listing": "/reading.html",
     "items": []
   }
 ]

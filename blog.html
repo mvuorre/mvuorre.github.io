@@ -18,7 +18,7 @@
 <script>
 
   window.document.addEventListener("DOMContentLoaded", function (_event) {
-    const listingTargetEl = window.document.querySelector('#listing-listing .list');
+    const listingTargetEl = window.document.querySelector('#listing-blog .list');
     if (!listingTargetEl) {
       // No listing discovered, do not attach.
       return; 
@@ -32,7 +32,7 @@
     };
 
     window['quarto-listings'] = window['quarto-listings'] || {};
-    window['quarto-listings']['listing-listing'] = new List('listing-listing', options);
+    window['quarto-listings']['listing-blog'] = new List('listing-blog', options);
 
     if (window['quarto-listing-loaded']) {
       window['quarto-listing-loaded']();
@@ -58,15 +58,16 @@
 
 <body>
 
-<a class="skip-link" href="#quarto-content">Skip to main content</a><header class="site-header"><nav class="site-nav" aria-label="Site"><a class="site-title" href="./index.html">Matti Vuorre</a><ul class="nav-left"><li><a href="./works.html">Works</a></li><li><a href="./blog.html" aria-current="page">Blog</a></li><li><a href="./blog.xml">RSS</a></li></ul></nav></header><main class="content" id="quarto-content"><header id="title-block-header" class="quarto-title-block"></header>
+<a class="skip-link" href="#quarto-content">Skip to main content</a><header class="site-header"><nav class="site-nav" aria-label="Site"><a class="site-title" href="./index.html">Matti Vuorre</a><ul class="nav-left"><li><a href="./works.html">Works</a></li><li><a href="./blog.html" aria-current="page">Blog</a></li><li><a href="./blog.xml">RSS</a></li></ul></nav></header><main class="content" id="quarto-content">
+
+<header id="title-block-header" class="quarto-title-block">
+<h1 class="title">Blog</h1>
+<div class="description">Notes on psychology, statistics, and R, sometimes.</div>
+</header>
 
 
 
-
-
-
-
-<div class="quarto-listing quarto-listing-container-custom" id="listing-listing">
+<div id="listing-blog" class="quarto-listing quarto-listing-container-custom">
 
 <ul class="list items">
   
@@ -124,7 +125,7 @@
       
     </li>
   
-    <li data-index="9" data-categories="ciUyQ3N0YXRpc3RpY3M=" data-listing-date-sort="1672527600000" data-listing-file-modified-sort="1795698229249" data-listing-date-modified-sort="1795800228000" data-listing-reading-time-sort="12" data-listing-word-count-sort="2386">
+    <li data-index="9" data-categories="ciUyQ3N0YXRpc3RpY3M=" data-listing-date-sort="1672527600000" data-listing-file-modified-sort="1795698229249" data-listing-date-modified-sort="1796041996000" data-listing-reading-time-sort="12" data-listing-word-count-sort="2386">
       <a href="./posts/latent-mean-centering/index.html">Latent mean centering with brms</a>
       <span class="text-muted"> · 2023-01-01</span>
       
@@ -246,10 +247,14 @@
   
 </ul>
 <div class="listing-no-matching d-none">No matching items</div>
-<nav id="listing-pagination" class="listing-pagination" aria-label="Page Navigation">
+<nav id="blog-pagination" class="listing-pagination" aria-label="Page Navigation">
   <ul class="pagination"></ul>
 </nav>
-</div></main>
+</div>
+
+
+
+</main>
 
 
 

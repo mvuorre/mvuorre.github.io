@@ -1,11 +1,16 @@
 ---
 pagetitle: Blog
+title: Blog
 description: >-
   Notes on psychology, statistics, and R, sometimes.
 listing:
+  id: blog
   contents: posts
   template: styles/items.ejs
   sort: "date desc"
   categories: true
   feed: true
 ---
+
+::: {#blog}
+:::

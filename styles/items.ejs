@@ -11,15 +11,20 @@ const short = (names = "") => {
   const list = names.split(/, | & /);
   return list.length > 5 ? list.slice(0, 5).join(", ") + " et al." : names;
 };
+// A paper's versions (zotero.R): "PsyArXiv (pdf)", "Journal (pdf)"
+const version = (v) =>
+  (v.url ? `<a href="${v.url}">${v.source || "link"}</a>` : v.source || "") +
+  (v.file ? ` (<a href="${v.file}">pdf</a>)` : "");
 const details = (item) => [
   authors && short(item.authors),
   item.meeting,
   item.source,
   item.year || item.date,
-  ["file", "preprint", "code", "data"]
+  ...(item.versions || []).map(version),
+  ["file", "code", "data"]
     .filter((key) => item[key])
     .map((key) => `<a href="${item[key]}">${key === "file" ? "pdf" : key}</a>`)
-    .join(", "),
+    .join(" · "),
 ].filter(Boolean);
 %>
 <ul class="list items">

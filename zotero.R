@@ -38,7 +38,11 @@ read_collection <- function(name) {
 common_fields <- function(item) {
   list(
     title = item$title,
-    url = if (!is.null(item$DOI)) str_c("https://doi.org/", item$DOI) else item$url,
+    url = if (!is.null(item$DOI)) {
+      str_c("https://doi.org/", str_remove(item$DOI, "^https?://(dx\\.)?doi\\.org/"))
+    } else {
+      item$url
+    },
     authors = format_authors(item$creators),
     source = item$publicationTitle %||% item$repository %||% item$publisher %||%
       item$place %||% item$websiteTitle %||% item$blogTitle
@@ -92,10 +96,8 @@ works_entry <- function(item) {
       type = item$itemType,
       meeting = item$meetingName,
       file = copy_pdf(item),
-      preprint = extra$preprint,
       code = extra$code,
       data = extra$data,
-      publication = extra$publication, # Published preprints are hidden
       categories = str_to_lower(map_chr(item$tags, "tag")),
       abstract = item$abstractNote
     )
@@ -103,11 +105,55 @@ works_entry <- function(item) {
     drop_empty()
 }
 
-works_types <- c("journalArticle", "preprint", "book", "presentation", "computerProgram")
+# Lowercased DOI in a DOI or link, else NA
+find_doi <- function(x) str_to_lower(str_extract(x %||% "", "10\\.\\d{4,9}/\\S+"))
 
-read_collection("cv") |>
-  keep(\(item) item$itemType %in% works_types) |>
-  map(works_entry) |>
+# A preprint's Extra names the article it became ("publication: <DOI>"), so
+# both get the article's DOI. Every other item is a work of its own.
+work_id <- function(item) {
+  coalesce(
+    find_doi(read_extra(item$extra)$publication),
+    find_doi(item$DOI %||% item$url),
+    item$itemKey
+  )
+}
+
+# One entry for a paper's versions, preprints first: "PsyArXiv (pdf) ·
+# Journal (pdf)". The last version (the article, once published) gives the
+# title, link and authors; the date is the newest version's.
+merge_versions <- function(versions) {
+  dates <- map_chr(versions, \(x) x$date %||% "")
+  versions <- versions[order(map_chr(versions, "type") != "preprint", dates)]
+  last_with <- \(key) pluck(compact(map(rev(versions), key)), 1)
+  modifyList(
+    versions[[length(versions)]],
+    list(
+      date = na_if(max(dates), ""),
+      versions = map(versions, \(x) drop_empty(x[c("source", "url", "file")])),
+      source = NULL,
+      file = NULL,
+      code = last_with("code"),
+      data = last_with("data"),
+      abstract = last_with("abstract"),
+      categories = unique(unlist(map(versions, "categories")))
+    )
+  ) |>
+    drop_empty()
+}
+
+papers <- c("journalArticle", "preprint", "book")
+works_types <- c(papers, "presentation", "computerProgram")
+
+cv <- read_collection("cv") |>
+  keep(\(item) item$itemType %in% works_types)
+ids <- map_chr(cv, work_id)
+entries <- map(cv, works_entry)
+
+unique(ids) |>
+  map(\(id) {
+    work <- entries[ids == id]
+    if (work[[1]]$type %in% papers) merge_versions(work) else work[[1]]
+  }) |>
   write_yaml("bibliography/works.yml")
 
 # Reading ------------------------------------------------------------------

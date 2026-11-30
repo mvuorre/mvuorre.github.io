@@ -11,9 +11,6 @@ listing:
       - bibliography/works.yml
     include:
       type: "{journalArticle,book,preprint}"
-    # Hide published preprints (`publication:` in Zotero's Extra field)
-    exclude:
-      publication: "**"
     categories: true
     sort: "date desc"
     page-size: 5
@@ -49,6 +46,7 @@ listing:
     template-params:
       authors: false
 ---
+
 
 <!-- The listings on this page are generated from my Zotero library by `zotero.R`. -->
 

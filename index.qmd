@@ -5,8 +5,6 @@ listing:
     contents: bibliography/works.yml
     include:
       type: "{journalArticle,book,preprint}"
-    exclude:
-      publication: "**"
     sort: "date desc"
     max-items: 3
     date-format: "YYYY"

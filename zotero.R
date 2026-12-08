@@ -1,7 +1,7 @@
 # Write the data behind Works and Reading from my Zotero library
 #
-# Each listing reads a YAML file in bibliography/ made from a Zotero collection:
-#   "cv"      -> works.yml    (works.qmd, homepage)
+# Each listing reads a YAML file in bibliography/ made from Zotero:
+#   My Publications -> works.yml (works.qmd, homepage)
 #   "Reviews" -> reviews.yml  (works.qmd)
 #   "Reading" -> reading.yml  (reading.qmd, homepage)
 #
@@ -22,11 +22,11 @@ zotero_running <- function() {
   tryCatch(resp_status(req_perform(ping)) == 200, error = \(e) FALSE)
 }
 
-# All items in a collection, with their notes, as one Better BibTeX export
-read_collection <- function(name) {
-  str_glue(
-    "{zotero}/better-bibtex/export?/library;name:My%20Library/collection/{name}.jzon"
-  ) |>
+# All items in a collection (or, with no name, the whole library), with their
+# notes, as one Better BibTeX export
+read_collection <- function(name = NULL) {
+  path <- if (is.null(name)) "" else str_c("/collection/", name)
+  str_glue("{zotero}/better-bibtex/export?/library;name:My%20Library{path}.jzon") |>
     request() |>
     req_perform() |>
     resp_body_json(check_type = FALSE) |> # Better BibTeX says text/plain
@@ -144,8 +144,9 @@ merge_versions <- function(versions) {
 papers <- c("journalArticle", "preprint", "book")
 works_types <- c(papers, "presentation", "computerProgram")
 
-cv <- read_collection("cv") |>
-  keep(\(item) item$itemType %in% works_types)
+# Items in My Publications
+cv <- read_collection() |>
+  keep(\(item) isTRUE(item$inPublications) && item$itemType %in% works_types)
 ids <- map_chr(cv, work_id)
 entries <- map(cv, works_entry)
 
